@@ -30,7 +30,7 @@ const DURATION = TL.duration;
 const T_MELT = wAt('hook', 'melted') - 0.35;
 const T_FORMED = L.hook.end + 0.35;
 const CUT = {
-  melt: wAt('hook', 'melted') - 0.05, q: L.q.start - 0.1, reveal: L.reveal.start - 0.1, shorter: wAt('reveal', 'shorter') - 0.05,
+  melt: wAt('hook', 'melted') - 0.05, q: L.q.start - 0.1, sky: wAt('q', 'a') - 0.05, reveal: L.reveal.start - 0.1, shorter: wAt('reveal', 'wouldn') - 0.25,
   weight: L.weight.start - 0.1, thats: wAt('weight', "that's") - 0.05, growth: L.growth.start - 0.1, cubeLine: wAt('growth', 'the') - 0.05, outro: L.outro.start - 0.1,
 };
 const S = 22.5; // cube side, m
@@ -258,7 +258,8 @@ window.renderAt = (t) => {
   // shots
   if (t < CUT.melt) { camLook([34, 3, 46], [30, 3, 40], [0, 40, 0], [0, 34, 0], ease(sub(0, CUT.melt))); cam.fov = 64; }
   else if (t < CUT.q) { camLook([70, 34, 80], [62, 28, 70], [0, 8, 0], [0, 10, 0], ease(sub(CUT.melt, CUT.q))); cam.fov = 52; }
-  else if (t < CUT.reveal) { camLook([13, 1.6, 21], [12, 1.6, 19.5], [0, 20, -4], [0, 22, -4], ease(sub(CUT.q, CUT.reveal))); cam.fov = 72; }
+  else if (t < CUT.sky) { camLook([13, 1.6, 21], [12, 1.6, 19.5], [0, 20, -4], [0, 22, -4], ease(sub(CUT.q, CUT.sky))); cam.fov = 72; }
+  else if (t < CUT.reveal) { camLook([-94, 1.6, 6], [-96, 1.6, 4], [-126, 40, -14], [-126, 110, -14], ease(sub(CUT.sky, CUT.reveal))); cam.fov = 70; }
   else if (t < CUT.shorter) { const k = ease(sub(CUT.reveal, CUT.shorter)); camLook([28, 8, 46], [140, 240, 230], [0, 8, 0], [10, 10, -20], k); cam.fov = 50; }
   else if (t < CUT.weight) { camLook([18, 15, 94], [19, 15, 88], [19, 12, 0], [19, 12, 0], ease(sub(CUT.shorter, CUT.weight))); cam.fov = 74; }
   else if (t < CUT.thats) { const a = lerp(-1.0, -0.3, ease(sub(CUT.weight, CUT.thats))); camLook([Math.sin(a) * 48, 7, Math.cos(a) * 48], [Math.sin(a) * 48, 7, Math.cos(a) * 48], [0, 14, 0], [0, 14, 0], 0); cam.fov = 58; }
@@ -306,9 +307,9 @@ window.SFX = [
   { t: CUT.melt - 0.1, type: 'whoosh', dur: 1.4, gain: 0.7 },
   { t: T_FORMED, type: 'thump', f: 38, gain: 1.4 },
   { t: T_FORMED, type: 'chime', f: 1760, gain: 0.7 },
-  ...[CUT.q, CUT.reveal, CUT.shorter, CUT.weight, CUT.thats, CUT.growth, CUT.outro].map((c) => ({ t: c - 0.22, type: 'whoosh', dur: 0.4, gain: 0.35 })),
+  ...[CUT.q, CUT.sky, CUT.reveal, CUT.shorter, CUT.weight, CUT.thats, CUT.growth, CUT.outro].map((c) => ({ t: c - 0.22, type: 'whoosh', dur: 0.4, gain: 0.35 })),
 ];
-window.MUSIC = { chord: [98, 146.83, 196, 246.94, 293.66], gain: 1 };
+window.MUSIC = { style: 'beat', bpm: 112, roots: [49, 41.2, 65.41, 55], gain: 0.9 };
 await document.fonts.ready;
 window.renderAt(0);
 window.sceneReady = true;

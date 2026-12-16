@@ -9,7 +9,8 @@ A running log, updated after every video. Read it before making the next one.
 | Three.js scene, every frame a pure function of `t` | ✅ works | Frames render in any order; stills for checks are instant. |
 | Headless Chromium + SwiftShader rendering | ✅ works | ~0.3–0.5 s per 1080×1920 frame with bloom on 4 CPU cores. |
 | Bloom (UnrealBloomPass) | ✅ works | Makes sparks, lamps, the Moon and windows glow. Keep the threshold high (≥0.9) or everything washes out. |
-| Piper TTS voice (`en-us-lessac-medium`) | ✅ approved | The owner listened and likes it, so keep this voice. Downloaded from GitHub releases (Hugging Face is blocked here). |
+| Piper TTS voice (`en-us-lessac-medium`) | ❌ rejected | First approved, but after a full video the owner called it "really bad": flat and robotic over 25 s. Kept only as a fallback (`script.json` without a `voice` field). |
+| Kokoro TTS (`af_heart`, speed 1.12) | 🧪 current | Far more natural intonation, and it reacts to `!` and `?`. Set it with `"voice": {"engine":"kokoro","name":"af_heart","speed":1.12}` in script.json. Models come from the GitHub release of thewh1teagle/kokoro-onnx. Six voice samples are in out/voice-samples/. |
 | Voice-driven timeline | ✅ works | `script.json` → one WAV per line → `timeline.json`. Shots and events key off spoken words, so changing the script re-times the whole video. |
 | Word timing | ✅ works | Phrase boundaries snap to real pauses in the audio (silencedetect), and the words in between are interpolated. Piper pauses where it wants, not always at commas: never assume one pause per punctuation mark. |
 | Karaoke captions (3 words max, current word yellow) | ✅ works | `*word*` in the script = always highlighted. |
@@ -60,5 +61,12 @@ A running log, updated after every video. Read it before making the next one.
 - A hook in the first second (a visual question or a surprising number) before the title.
 - Sound sync: whooshes on shot cuts, a riser before each fact card.
 - Variety of voices; a faster speaking rate for the hook.
+
+## Script style (gold v2: "sound entertaining, draw the viewer in")
+- Open with an action, not a question: "We took every piece of gold ever mined… and melted it into one cube."
+- Talk to the viewer: "Quick! Guess how big it is." Then the answer the viewer would give ("A skyscraper? A mountain?") gets its own fast cuts.
+- Use a reveal word ("Nope!"), a twist ("But good luck lifting it"), and a deadpan ending ("…grow by a whopping… twelve centimeters").
+- Use `...` for dramatic pauses; Kokoro honours them.
+- A beat-based music bed (`MUSIC.style:'beat'`) is more energetic than the soft pad.
 - Recurring mascot characters like the reference video's.
 - Per-word pop effects on key numbers.

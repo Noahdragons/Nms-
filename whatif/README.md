@@ -6,8 +6,10 @@ frame in headless Chromium and encoded with ffmpeg.
 
 ```bash
 npm install
-pip install piper-tts
+pip install piper-tts kokoro-onnx soundfile
 mkdir -p voices && curl -L https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-lessac-medium.tar.gz | tar xz -C voices
+# Kokoro (default voice, more natural)
+for f in kokoro-v1.0.onnx voices-v1.0.bin; do curl -L -o voices/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
 
 node render.cjs moon --stills 1,9,15   # quick check frames -> out/moon/still-*.jpg
 node render.cjs moon                   # full video -> out/moon/moon.mp4

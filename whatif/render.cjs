@@ -49,16 +49,26 @@ function narrate(scene, outDir) {
   if (!fs.existsSync(scriptFile)) return null;
   const script = JSON.parse(fs.readFileSync(scriptFile, 'utf8'));
   const voDir = path.join(outDir, 'vo'); fs.mkdirSync(voDir, { recursive: true });
+  // voice: { engine: 'kokoro', name: 'af_heart', speed: 1.1 } or the default Piper voice
+  const tts = script.voice ?? { engine: 'piper' };
   const ls = String(script.lengthScale ?? 0.95);
+  const tag = tts.engine === 'kokoro' ? `kokoro-${tts.name}-${tts.speed ?? 1}` : `piper-${ls}`;
+  const wavFor = (L) => {
+    const spoken = (L.say ?? L.text).replace(/\*/g, '');
+    const id = crypto.createHash('sha1').update(spoken + tag).digest('hex').slice(0, 10);
+    return { spoken, wav: path.join(voDir, `${L.id}-${id}.wav`) };
+  };
+  const missing = script.lines.map(wavFor).filter((x) => !fs.existsSync(x.wav));
+  if (missing.length && tts.engine === 'kokoro') {
+    execFileSync('python3', ['-I', path.join(ROOT, 'tts', 'kokoro_tts.py'), tts.name, String(tts.speed ?? 1)],
+      { input: JSON.stringify(missing.map((m) => ({ text: m.spoken, out: m.wav }))), stdio: ['pipe', 'pipe', 'inherit'] });
+  } else for (const m of missing) {
+    execFileSync('python3', ['-m', 'piper', '-m', VOICE, '-f', m.wav, '--length-scale', ls, '--sentence-silence', '0.15'], { input: m.spoken, stdio: ['pipe', 'pipe', 'pipe'] });
+  }
   let t = script.lead ?? 0.4;
   const lines = [];
   for (const L of script.lines) {
-    const spoken = (L.say ?? L.text).replace(/\*/g, '');
-    const id = crypto.createHash('sha1').update(spoken + ls).digest('hex').slice(0, 10);
-    const wav = path.join(voDir, `${L.id}-${id}.wav`);
-    if (!fs.existsSync(wav)) {
-      execFileSync('python3', ['-m', 'piper', '-m', VOICE, '-f', wav, '--length-scale', ls, '--sentence-silence', '0.15'], { input: spoken, stdio: ['pipe', 'pipe', 'pipe'] });
-    }
+    const { wav } = wavFor(L);
     const { total, segs } = speechSegments(wav);
     const speechStart = segs.length ? segs[0][0] : 0;
     const speechEnd = segs.length ? segs[segs.length - 1][1] : total;
@@ -144,6 +154,19 @@ function sfxChain(fx, i, D) {
 }
 // Soft synth pad; `chord` is a list of frequencies.
 function musicSrc(m, D) {
+  if (m.style === 'beat') {
+    // Upbeat loop: kick on every beat, off-beat open hats, 16th ticks, plucked bass following `roots` per bar.
+    const B = (60 / (m.bpm ?? 112)).toFixed(4);
+    const roots = m.roots ?? [55, 43.65, 65.41, 49];
+    const n = `mod(floor(t/(4*${B})),${roots.length})`;
+    const F = roots.reduceRight((acc, f, i) => (i === roots.length - 1 ? `${f}` : `if(eq(${n},${i}),${f},${acc})`), '');
+    const kick = `0.9*sin(2*PI*(45*mod(t,${B})+2.2*(1-exp(-mod(t,${B})*35))))*exp(-mod(t,${B})*9)`;
+    const hat = `0.16*(2*random(0)-1)*exp(-mod(t+${B}/2,${B})*40)`;
+    const tick = `0.05*(2*random(1)-1)*exp(-mod(t,${B}/4)*90)`;
+    const bass = `0.32*sin(2*PI*(${F})*t)*exp(-mod(t,${B}/2)*5)`;
+    const stab = `0.06*(sin(2*PI*4*(${F})*t)+0.6*sin(2*PI*5.04*(${F})*t)+0.5*sin(2*PI*6*(${F})*t))*exp(-mod(t+${B}/2,${B})*7)`;
+    return { src: `aevalsrc='0.5*(${kick}+${hat}+${tick}+${bass}+${stab})':s=44100:d=${D}`, chain: `afade=t=in:d=0.3,afade=t=out:st=${D - 1.2}:d=1.2,volume=${m.gain ?? 1}` };
+  }
   const chord = m.chord ?? [110, 164.81, 220, 261.63];
   const sum = chord.map((f, k) => `${(1 / (k + 1)).toFixed(2)}*sin(2*PI*${f}*t+${k})`).join('+');
   return { src: `aevalsrc='0.045*(${sum})*(0.65+0.35*sin(2*PI*0.08*t))':s=44100:d=${D}`, chain: `lowpass=f=1400,afade=t=in:d=1.5,afade=t=out:st=${D - 1.5}:d=1.5,volume=${m.gain ?? 1}` };
