@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if Earth stopped spinning?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  @font-face { font-family: Orbitron; font-weight: 700; src: url(/node_modules/@fontsource/orbitron/files/orbitron-latin-700-normal.woff2); }
+  @font-face { font-family: Orbitron; font-weight: 900; src: url(/node_modules/@fontsource/orbitron/files/orbitron-latin-900-normal.woff2); }
+  #stage { background: #07020f; }
+  #captions { top: 1226px; font-family: Orbitron, sans-serif; font-weight: 900; font-size: 74px; line-height: 1.15; letter-spacing: 1px; }
+  #captions .w { color: #fff; text-shadow: 0 0 10px #ff3df2, 0 0 28px #ff3df2, 0 6px 0 rgba(0,0,0,.8); }
+  #captions .now { color: #fff; text-shadow: 0 0 10px #29f3ff, 0 0 30px #29f3ff, 0 6px 0 rgba(0,0,0,.8); }
+  #captions .hl { color: #ffe95c; text-shadow: 0 0 12px #ff8a00, 0 0 30px #ff8a00, 0 6px 0 rgba(0,0,0,.8); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="layer" id="captions"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

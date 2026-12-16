@@ -127,3 +127,10 @@ A running log, updated after every video. Read it before making the next one.
 - The hand follows the pen: `getPointAtLength()` mapped through `getCTM()`, which includes camera pans. Between strokes it glides to the next start. For gaps over 1.4 s it leaves the frame.
 - One long board with the camera panning sideways per section reads better than erasing.
 - Captions: black handwriting font, with a yellow highlighter swipe on the current word.
+
+## Neon / synthwave (`spin`)
+- Glow pass: draw the frame to an offscreen canvas, copy it to the screen, then add a half-resolution copy with `filter: blur(9px)` and `'lighter'` compositing. One blur per frame is cheap enough (~0.19 s/frame).
+- The backdrop (striped retro sun, mountains, scrolling perspective grid) goes at the very bottom (horizon 1730 px). Captions must stay over dark sky: white neon text on the yellow sun was unreadable.
+- Dot globe: fibonacci-sphere points (land dots bigger and pink, water dots cyan). The oceans migrate by switching each dot's state with a per-dot delay. Day/night is a per-dot light factor.
+- Glitch on the big beats: copy the frame and redraw random horizontal slices shifted sideways, plus a faint offset copy.
+- New `wave` music style in render.cjs: saw bass in 8ths, detuned saw pad, kick and noise clap.

@@ -1,0 +1,11 @@
+{ "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 }, "lead": 0.1, "gap": 0.25, "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if the Earth just... *stopped spinning?*", "pauseAfter": 0.2 },
+    { "id": "speed", "text": "Right now, at the equator, you're moving at almost *seventeen hundred kilometers an hour.* You just can't feel it." },
+    { "id": "stop", "text": "If the ground stops... you don't. Neither does the air.", "pauseAfter": 0.2 },
+    { "id": "wind", "text": "Everything flies east, faster than a *jet.* Winds break the *speed of sound.*" },
+    { "id": "ocean", "text": "Then the oceans slide toward the poles... and a *giant new continent* rises around the middle." },
+    { "id": "day", "text": "And one day lasts a *whole year.* Six months of sunlight. Then six months of *night.*" },
+    { "id": "real", "text": "Here's the real part. Earth *is* slowing down. Every century, the day gets about *two thousandths of a second* longer." },
+    { "id": "end", "text": "So relax. It would take longer than the Sun will last." },
+    { "id": "outro", "text": "Follow for more *what ifs!*" } ] }

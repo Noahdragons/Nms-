@@ -185,6 +185,19 @@ function musicSrc(m, D) {
     const hat = `0.08*(2*random(0)-1)*exp(-mod(t+${B}/2,${B})*50)`;
     return { src: `aevalsrc='0.5*(${lead}+${bass}+${kick}+${hat})':s=44100:d=${D}`, chain: `lowpass=f=7000,afade=t=in:d=0.3,afade=t=out:st=${D - 1.2}:d=1.2,volume=${m.gain ?? 1}` };
   }
+  if (m.style === 'wave') {
+    // Synthwave loop: pulsing saw bass in 8ths, detuned saw pad, four-on-the-floor kick, noise clap on 2 and 4.
+    const B = (60 / (m.bpm ?? 100)).toFixed(4);
+    const roots = m.roots ?? [55, 43.65, 65.41, 49];
+    const n = `mod(floor(t/(4*${B})),${roots.length})`;
+    const F = roots.reduceRight((acc, f, i) => (i === roots.length - 1 ? `${f}` : `if(eq(${n},${i}),${f},${acc})`), '');
+    const saw = (f) => `(2*(t*${f}-floor(t*${f}+0.5)))`;
+    const bass = `0.22*${saw(F)}*exp(-mod(t,${B}/2)*6)`;
+    const pad = `0.035*(${saw(`${F}*4`)}+${saw(`${F}*4.02`)}+0.8*${saw(`${F}*5.04`)}+0.7*${saw(`${F}*6`)})`;
+    const kick = `0.9*sin(2*PI*(45*mod(t,${B})+2.2*(1-exp(-mod(t,${B})*35))))*exp(-mod(t,${B})*9)`;
+    const clap = `0.22*(2*random(0)-1)*exp(-mod(t+${B},2*${B})*22)`;
+    return { src: `aevalsrc='0.5*(${bass}+${pad}+${kick}+${clap})':s=44100:d=${D}`, chain: `lowpass=f=3200,afade=t=in:d=0.3,afade=t=out:st=${D - 1.2}:d=1.2,volume=${m.gain ?? 1}` };
+  }
   const chord = m.chord ?? [110, 164.81, 220, 261.63];
   const sum = chord.map((f, k) => `${(1 / (k + 1)).toFixed(2)}*sin(2*PI*${f}*t+${k})`).join('+');
   return { src: `aevalsrc='0.045*(${sum})*(0.65+0.35*sin(2*PI*0.08*t))':s=44100:d=${D}`, chain: `lowpass=f=1400,afade=t=in:d=1.5,afade=t=out:st=${D - 1.5}:d=1.5,volume=${m.gain ?? 1}` };
