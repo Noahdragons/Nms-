@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if you jumped into a hole through the Earth?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  #stage { background: #1d2348; }
+  svg#paper { position: absolute; inset: 0; }
+  #grain { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .55; }
+  /* paper-styled HUD and cards */
+  .pill > span { background: #f6efdc; color: #23201b; border: none; box-shadow: 5px 8px 12px rgba(0,0,0,.35); }
+  .pill .y { color: #d9452b; }
+  .card { background: #f6efdc; color: #23201b; border: none; box-shadow: 7px 10px 16px rgba(0,0,0,.38); }
+  .card .k { color: #8f7f5e; }
+  .card .big { color: #d9452b; }
+  .card .src { color: #6e654f; }
+  .tape { position: absolute; width: 150px; height: 44px; background: rgba(255,236,170,.75); top: -20px; left: 50%; margin-left: -75px; transform: rotate(-4deg); }
+  #hud { top: 1400px; display: flex; justify-content: center; gap: 28px; }
+  #hud .chip { position: relative; background: #f6efdc; color: #23201b; padding: 18px 30px 14px; box-shadow: 6px 9px 14px rgba(0,0,0,.38); text-align: center; }
+  #hud .chip:first-child { transform: rotate(-2deg); } #hud .chip:last-child { transform: rotate(1.5deg); }
+  #hud .lab { font-weight: 800; font-size: 26px; letter-spacing: 3px; color: #8f7f5e; }
+  #hud .val { font-weight: 900; font-size: 72px; font-variant-numeric: tabular-nums; line-height: 1.05; }
+  #hud .val small { font-size: 34px; }
+  .tag { position: absolute; opacity: 0; font-weight: 900; font-size: 40px; padding: 8px 18px; background: #f6efdc; color: #23201b;
+         box-shadow: 5px 8px 12px rgba(0,0,0,.38); white-space: nowrap; transform: translate(-50%, -50%) rotate(-3deg); }
+  #bigQ { top: 560px; font-weight: 900; font-size: 300px; color: #f6efdc; text-shadow: 10px 14px 0 rgba(0,0,0,.35); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="paper" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="sh" x="-10%" y="-10%" width="120%" height="120%" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+        <feDropShadow dx="7" dy="10" stdDeviation="7" flood-color="#000" flood-opacity="0.38"/>
+      </filter>
+      <filter id="shs" color-interpolation-filters="sRGB">
+        <feDropShadow dx="4" dy="6" stdDeviation="4" flood-color="#000" flood-opacity="0.4"/>
+      </filter>
+    </defs>
+    <g id="root"></g>
+  </svg>
+  <canvas id="grain" width="540" height="960"></canvas>
+
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+  <div class="layer" id="hud">
+    <div class="chip"><div class="tape" style="width:90px;margin-left:-45px"></div><div class="lab">TIME FALLING</div><div class="val" id="clock">00:00</div></div>
+    <div class="chip"><div class="tape" style="width:90px;margin-left:-45px"></div><div class="lab">SPEED</div><div class="val" id="speed">0.0 <small>km/s</small></div></div>
+  </div>
+  <div class="layer" id="bigQ">?</div>
+  <div class="tag" id="tagYou">YOU</div>
+  <div class="tag" id="tagCore">INNER CORE</div>
+
+  <div class="layer card-wrap" id="cardHot"><div class="card" style="position:relative;transform:rotate(-1.5deg)"><div class="tape"></div>
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="big">≈ 5,200–6,000 °C</div>
+    <div class="t">Earth's inner core, about as hot as the Sun's surface (~5,500 °C)</div>
+    <div class="src">National Geographic, “Core”; Live Science, “How hot is Earth's core?”</div>
+  </div></div>
+
+  <div class="layer card-wrap" id="cardTime"><div class="card" style="position:relative;transform:rotate(1.2deg)"><div class="tape"></div>
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="big">38 min 11 s</div>
+    <div class="t">to fall through the real, layered Earth<br>(42 min if Earth had the same density all the way through)</div>
+    <div class="src">A. R. Klotz, “The gravity tunnel in a non-uniform Earth”, Am. J. Phys. 83, 231 (2015)</div>
+  </div></div>
+
+  <div class="layer card-wrap" id="cardLoop"><div class="card" style="position:relative;transform:rotate(-1deg)"><div class="tape"></div>
+    <div class="k">THE FINE PRINT</div>
+    <div class="t">No air, no heat, a pole-to-pole tunnel.<br>Round trip ≈ <span style="color:#d9452b">76 minutes</span>, forever.</div>
+    <div class="src">2 × 38 min (Klotz 2015). Air drag would stop you near the middle; Earth's spin would push you into the wall unless you go pole to pole.</div>
+  </div></div>
+
+  <div class="layer" id="captions"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

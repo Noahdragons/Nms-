@@ -84,3 +84,11 @@ A running log, updated after every video. Read it before making the next one.
 - The best premises bust a myth: "ants outweigh humans" is a popular claim, and the data says the opposite (ants ≈ ⅕ of human biomass). A second twist (ants beat all wild birds and mammals) gives the video a final payoff.
 - Wide objects like a balance scale don't fit a 9:16 frame head-on. Shoot at a ~40° diagonal so the width foreshortens and the camera can come closer.
 - Piles of things landing: sort heap points by height and give each a landing time, so the mound fills bottom-up. A pure-function fall (½gΔt²) keeps frames renderable in any order.
+
+## Tunnel through Earth (first non-3D style: paper cutout)
+- Paper cutout is done in SVG, not Three.js: hand-cut polygons (jittered vertices), one `feDropShadow` per paper sheet applied in screen space (filter on an untransformed outer `<g>`, world transform on the inner `<g>`), and a paper-grain canvas with `mix-blend-mode: multiply` on top.
+- Scene motion steps at 12 fps (`tq = floor(t*12)/12`) for a stop-motion feel; captions and cards stay smooth at 30 fps.
+- SVG renders ~2× faster than the bloom-heavy 3D scenes (about 4 min for 24 s).
+- The paper puppet is jointed groups (arms and legs rotate at the shoulder and hip), and it tumbles 180° through the core so it comes out head-up on the other side, where the camera turns the world upside down.
+- Match on-screen numbers to the words: the speed counter has to peak when the voice says "eight kilometers per second". Retime the motion curve (here phase = π·u^1.35) instead of the narration.
+- Keep the HUD below the captions (top 1400 px) when cards need the top of the frame.

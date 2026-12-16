@@ -1,0 +1,15 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.12 },
+  "lead": 0.1,
+  "gap": 0.22,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "You dig a hole straight through the *Earth...* and jump in." },
+    { "id": "q", "text": "How long until you pop out the other side? Take a guess." },
+    { "id": "fall", "text": "At first, you speed up like crazy." },
+    { "id": "core", "text": "You blast through the core, which is about as hot as the *surface of the Sun,* at over *eight kilometers per second!*" },
+    { "id": "out", "text": "Then you slow down... and pop out the other side after just *thirty-eight minutes.*" },
+    { "id": "twist", "text": "But if nobody grabs you... you fall right back. Again and again. *Forever.*" },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}
