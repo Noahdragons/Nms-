@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if all 8 billion people stood shoulder to shoulder?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  #stage { background: linear-gradient(180deg, #fbe9d7 0%, #f3dbe6 55%, #dcd6f2 100%); }
+  .tag { position: absolute; opacity: 0; font-weight: 900; font-size: 40px; padding: 8px 18px; border-radius: 12px;
+         background: #fff; color: #2b2540; box-shadow: 0 6px 0 rgba(43,37,64,.25); white-space: nowrap; transform: translate(-50%, -100%); }
+  .tag:after { content: ''; position: absolute; left: 50%; bottom: -14px; margin-left: -10px; border: 10px solid transparent; border-top-color: #fff; border-bottom: 0; }
+  .pill > span { background: #2b2540; border: none; }
+  .pill .y { color: #ffcf5a; }
+  .card { background: #fff; color: #2b2540; border: none; box-shadow: 0 10px 0 rgba(43,37,64,.2); }
+  .card .k { color: #8a83a8; } .card .big { color: #e8505b; } .card .src { color: #7a7490; }
+  #counter { top: 270px; }
+  #counter .box { display: inline-block; background: #fff; color: #2b2540; padding: 14px 34px; border-radius: 18px; box-shadow: 0 8px 0 rgba(43,37,64,.2); }
+  #counter .lab { font-weight: 800; font-size: 28px; letter-spacing: 4px; color: #8a83a8; }
+  #counter .num { font-weight: 900; font-size: 92px; font-variant-numeric: tabular-nums; color: #e8505b; line-height: 1.05; }
+  #bigQ { top: 380px; font-weight: 900; font-size: 260px; color: #2b2540; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+  <div class="layer" id="counter"><div class="box"><div class="lab">PEOPLE</div><div class="num" id="cnum">0</div></div></div>
+  <div class="layer" id="bigQ">?</div>
+  <div class="tag" id="tagM2">1 m² = 4 people</div>
+  <div class="tag" id="tagTokyo">TOKYO · 2,194 km²</div>
+  <div class="tag" id="tagSq">45 km</div>
+  <div class="tag" id="tagPin">EVERYONE</div>
+
+  <div class="layer card-wrap" id="cardSq"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="big">≈ 2,050 km²</div>
+    <div class="t">8.2 billion people × ¼ m² each<br>→ a square ~45 km wide. Tokyo: 2,194 km²</div>
+    <div class="src">UN World Population Prospects 2024 · crowd density 4/m² (G. Keith Still) · Tokyo Metropolitan Government</div>
+  </div></div>
+
+  <div class="layer" id="captions"></div>
+</div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

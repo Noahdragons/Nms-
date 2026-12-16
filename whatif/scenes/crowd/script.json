@@ -1,0 +1,14 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.12 },
+  "lead": 0.1,
+  "gap": 0.22,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if all *eight billion* people on Earth stood shoulder to shoulder? How much space would we need?" },
+    { "id": "q", "text": "A whole country? A continent?" },
+    { "id": "reveal", "text": "Nope! We'd all fit inside *Tokyo.*" },
+    { "id": "square", "text": "A square just *forty-five kilometers* wide. Packed like a concert... *four people* every square meter." },
+    { "id": "rest", "text": "And the rest of the planet? *Completely empty.*" },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}

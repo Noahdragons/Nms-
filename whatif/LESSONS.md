@@ -92,3 +92,10 @@ A running log, updated after every video. Read it before making the next one.
 - The paper puppet is jointed groups (arms and legs rotate at the shoulder and hip), and it tumbles 180° through the core so it comes out head-up on the other side, where the camera turns the world upside down.
 - Match on-screen numbers to the words: the speed counter has to peak when the voice says "eight kilometers per second". Retime the motion curve (here phase = π·u^1.35) instead of the narration.
 - Keep the HUD below the captions (top 1400 px) when cards need the top of the frame.
+
+## Style test: kinetic type, anime and isometric
+- **Kinetic type** (`billion`): no 3D at all. The DOM words are laid out per page, with a page break after . ? ! …. Each row is sized to fill the width, and numbers and highlights get their own giant rows. A spoken word can map to a display word ("thirty-one" → "31", "thousand" merged). Rendered in 73 s.
+- **Anime / cel-shaded** (`water`): a custom toon shader (3 hard light bands, hard specular dot, rim light), back-face ink outlines, an SVG radial speed-line burst on impact words. The procedural Earth texture needs a land threshold around 0.565 or it reads as a desert planet. Fade the rim light near the surface or close-ups go white.
+- **Isometric diorama** (`crowd`): an orthographic camera along (1,1,1), pastel cut-away slabs with soil layers, and a CSS gradient behind a transparent canvas. Each tile drops in with a bounce on cuts. A dot texture needs dots of about 5+ px on screen to read as people.
+- USGS pages are blocked from this sandbox. I verified the facts through search results instead.
+- The comparison plan and metrics sheet are in `STYLE_TEST.md`.
