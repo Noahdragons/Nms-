@@ -1,0 +1,17 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.12 },
+  "lead": 0.1,
+  "gap": 0.22,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "Watch these tires. In three seconds, every scrap of *rubber* on Earth disappears." },
+    { "id": "count", "text": "Three!", "pauseAfter": 0.45 },
+    { "id": "count2", "text": "Two!", "pauseAfter": 0.45 },
+    { "id": "count1", "text": "One!", "pauseAfter": 0.2 },
+    { "id": "gone", "text": "Gone!", "pauseAfter": 0.9 },
+    { "id": "metal", "text": "Every car on the road is now grinding on *bare metal rims.*" },
+    { "id": "fact", "text": "Because about *forty percent* of a tire is rubber. Without it, there's nothing left to grip the road." },
+    { "id": "brakes", "text": "And the hoses and seals in your brakes? *Also rubber.* Every car on Earth... *stuck.*" },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}

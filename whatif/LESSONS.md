@@ -70,3 +70,9 @@ A running log, updated after every video. Read it before making the next one.
 - A beat-based music bed (`MUSIC.style:'beat'`) is more energetic than the soft pad.
 - Recurring mascot characters like the reference video's.
 - Per-word pop effects on key numbers.
+
+## Re-voicing moon + rubber (Kokoro)
+- Kokoro rushes "Three. Two. One." into under a second, even with "...". Give each count its own script line with `pauseAfter` ≈ 0.45 s.
+- Rubber is now voice-driven too: the vanish moment `T0` is the start of the spoken "Gone!", and every shot is keyed to words.
+- A dolly along parked cars mostly catches the gaps between them. A held shot on one car with a clear visual (the red car on bare rims) reads better.
+- Check where the subject sits against the fact card (top 25–50 %) and the captions (about 63 %). The subject belongs in the band between them.

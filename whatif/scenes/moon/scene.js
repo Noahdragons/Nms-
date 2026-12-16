@@ -30,7 +30,7 @@ const T_VANISH = word('gone', 0).s;
 const S_DARK = L.dark.start - 0.25, S_TIDE = L.tides.start - 0.25, S_TILT = L.tilt.start - 0.25, S_OUT = L.outro.start - 0.1;
 const DURATION = TL.duration;
 const wAt = (id, txt) => L[id].words.find((w) => w.w.replace(/[^\w']/g, '').toLowerCase().startsWith(txt)).s;
-const CW = L.count.words;
+const CW = [L.count.words[0], L.count2.words[0], L.count1.words[0]];
 const CUT = {
   c3: CW[0].s - 0.05, c2: CW[1].s - 0.05, c1: CW[2].s - 0.05,
   notExp: wAt('gone', 'not') - 0.05, just: wAt('gone', 'just') - 0.05,
@@ -499,7 +499,7 @@ window.renderAt = (t) => {
   show($('pill'), t, pill[0] + 0.05, (pills[pills.indexOf(pill) + 1]?.[0] ?? DURATION + 1) - 0.05, { pop: true });
 
   // countdown digits, synced to the spoken words
-  const cw = L.count.words;
+  const cw = CW;
   const counting = t >= cw[0].s - 0.05 && t < T_VANISH;
   $('count').style.opacity = counting ? 1 : 0;
   if (counting) {
@@ -534,7 +534,7 @@ window.SFX = [
   { t: S_TIDE - 0.3, type: 'whoosh', dur: 1.0, gain: 0.6 },
   { t: S_TILT, type: 'rumble', dur: 4, gain: 0.8 },
 ];
-window.MUSIC = { chord: [73.42, 110, 146.83, 174.61, 220], gain: 1 };
+window.MUSIC = { style: 'beat', bpm: 104, roots: [36.71, 29.14, 43.65, 32.7], gain: 0.85 };
 await document.fonts.ready;
 window.renderAt(0);
 window.sceneReady = true;

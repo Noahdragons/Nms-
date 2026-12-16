@@ -1,38 +1,52 @@
 {
-  "lengthScale": 0.95,
-  "lead": 0.15,
-  "gap": 0.3,
-  "tail": 1.6,
+  "voice": {
+    "engine": "kokoro",
+    "name": "af_heart",
+    "speed": 1.12
+  },
+  "lead": 0.1,
+  "gap": 0.22,
+  "tail": 1.4,
   "lines": [
     {
       "id": "hook",
-      "text": "In three seconds, the *Moon* disappears."
+      "text": "Look up. In three seconds, the *Moon* is gone."
     },
     {
       "id": "count",
-      "text": "Three. Two. One.",
-      "pauseAfter": 0.15
+      "text": "Three!",
+      "pauseAfter": 0.45
+    },
+    {
+      "id": "count2",
+      "text": "Two!",
+      "pauseAfter": 0.45
+    },
+    {
+      "id": "count1",
+      "text": "One!",
+      "pauseAfter": 0.25
     },
     {
       "id": "gone",
-      "text": "Gone. Not exploded. Just *gone.*",
-      "pauseAfter": 0.5
+      "text": "Poof! Not exploded. Just... *gone.*",
+      "pauseAfter": 0.3
     },
     {
       "id": "dark",
-      "text": "First, the nights. A full moon night gets about *a hundred times* darker."
+      "text": "Problem one: your nights. A full moon night just got *a hundred times* darker."
     },
     {
       "id": "tides",
-      "text": "Then the oceans. The Sun's pull on the tides is only about *half* the Moon's. So tides shrink to roughly *a third.*"
+      "text": "Problem two: the oceans. Now only the Sun pulls on the tides, and it's about *half* as strong. So tides shrink to roughly *a third!*"
     },
     {
       "id": "tilt",
-      "text": "And over millions of years, Earth's tilt could start *swinging wildly.* Seasons, scrambled."
+      "text": "And the scary part? Over millions of years, Earth's tilt could start *swinging wildly.* Seasons? Scrambled."
     },
     {
       "id": "outro",
-      "text": "Follow for the next *what if.*"
+      "text": "Follow for more *what ifs!*"
     }
   ]
 }

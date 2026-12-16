@@ -6,10 +6,18 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { makeCaptions } from '/lib/captions.js';
 
 const W = 1080, H = 1920;
-export const DURATION = 13;
-const T0 = 3.0;          // the moment rubber disappears
+// ---------- timeline (narration drives everything) ----------
+const tlUrl = new URLSearchParams(location.search).get('timeline') || '/out/rubber/timeline.json';
+const TL = await (await fetch(tlUrl)).json();
+const L = Object.fromEntries(TL.lines.map((l) => [l.id, l]));
+const wAt = (id, txt) => L[id].words.find((w) => w.w.replace(/[^\w']/g, '').toLowerCase().startsWith(txt)).s;
+const DURATION = TL.duration;
+const T0 = L.gone.start;  // the moment rubber disappears
+const CW = [L.count.words[0], L.count2.words[0], L.count1.words[0]];
+const R1 = L.fact.start - 0.1, R2 = wAt('fact', 'without') - 0.05, R3 = L.brakes.start - 0.1;
 const G = -9.8;
 const R_TIRE = 0.36, R_RIM = 0.2;
 
@@ -344,18 +352,18 @@ sparks.setColorAt(0, col.set(0xffffff)); dust.setColorAt(0, col.set(0xffffff));
 
 // ---------- camera shots ----------
 const shots = [
-  { a: 0, b: 3.0, from: [9, 9, 30], to: [7.5, 7, 22], look0: [0, 1, -30], look1: [0, 1, -22], fov: 55 },
+  { a: 0, b: T0, from: [9, 9, 30], to: [7.5, 7, 22], look0: [0, 1, -30], look1: [0, 1, -22], fov: 55, len: T0 },
   // low, at the curb, cars sliding toward camera
-  { a: 3.0, b: 7.2, from: [8.9, 2.5, 10], to: [8.6, 2.1, 7], look0: [3.4, 1.6, -6], look1: [4.0, 1.3, -2], fov: 46 },
-  // rim close-up: dolly along the stopped cars at wheel height
-  { a: 7.2, b: 9.0, from: [9.0, 0.6, 4], to: [9.0, 0.6, -10], look0: [5.6, 0.15, 0], look1: [5.6, 0.15, -14], fov: 48 },
+  { a: T0, b: R2, curb: true, len: R2 - T0, from: [8.9, 2.5, 10], to: [8.6, 2.1, 7], look0: [3.4, 1.6, -6], look1: [4.0, 1.3, -2], fov: 46 },
   // wide crane
-  { a: 9.0, b: 99, from: [10, 4.5, 14], to: [11, 9, 18], look0: [1, 0, -10], look1: [0, 0, -16], fov: 50 },
+  { a: R2, b: R3, from: [10, 4.5, 14], to: [11, 9, 18], look0: [1, 0, -10], look1: [0, 0, -16], fov: 50, len: R3 - R2 },
+  // slow rise over the jammed road
+  { a: R3, b: 999, from: [-9, 3, 12], to: [-6, 22, 30], look0: [2, 0, -12], look1: [1, 0, -24], fov: 52, len: DURATION - R3 },
 ];
 function placeCamera(t) {
   const s = shots.find((s) => t >= s.a && t < s.b) || shots[shots.length - 1];
-  const k = s.a === 7.2 ? (t - s.a) / (s.b - s.a) : ease((t - s.a) / Math.min(s.b - s.a, 4.5));
-  const shake = t > T0 && t < T0 + 1.6 && s.a === 3.0 ? Math.exp(-(t - T0) * 2.2) * 0.05 : 0;
+  const k = s.lin ? (t - s.a) / (s.b - s.a) : ease((t - s.a) / (s.len ?? Math.min(s.b - s.a, 4.5)));
+  const shake = t > T0 && t < T0 + 1.6 && s.curb ? Math.exp(-(t - T0) * 2.2) * 0.05 : 0;
   camera.position.set(lerp(s.from[0], s.to[0], k) + Math.sin(t * 61) * shake, lerp(s.from[1], s.to[1], k) + Math.sin(t * 47) * shake, lerp(s.from[2], s.to[2], k));
   camera.fov = s.fov; camera.updateProjectionMatrix();
   camera.lookAt(lerp(s.look0[0], s.look1[0], k), lerp(s.look0[1], s.look1[1], k), lerp(s.look0[2], s.look1[2], k));
@@ -371,32 +379,25 @@ function show(id, t, a, b, { fin = 0.18, fout = 0.18, pop = true } = {}) {
   el.style.transform = `scale(${sc})`;
   return o > 0;
 }
-const caps = [
-  [3.15, 4.3, 'Every tire. <span class="y">Gone.</span>'],
-  [5.7, 7.2, '<span class="y">Metal</span> on asphalt.'],
-  [7.3, 8.95, 'Bare <span class="y">metal rims.</span>'],
-  [9.05, 10.6, 'Every car on Earth: <span class="red">stuck.</span>'],
-];
+const captions = makeCaptions($('cap'), TL);
 function overlays(t) {
-  show('title', t, 0.15, 1.85);
-  const counting = show('countLabel', t, 1.9, 3.0, { pop: false });
-  show('count', t, 1.9, 3.0, { pop: false });
+  show('title', t, 0.1, L.hook.end + 0.1);
+  const counting = t >= CW[0].s - 0.05 && t < T0;
+  show('countLabel', t, CW[0].s - 0.05, T0, { pop: false });
+  $('count').style.opacity = counting ? 1 : 0;
   if (counting) {
-    const n = 3 - Math.floor((t - 1.9) / (1.1 / 3));
-    $('count').textContent = Math.max(1, n);
-    const local = ((t - 1.9) % (1.1 / 3)) / (1.1 / 3);
-    $('count').style.transform = `scale(${1.25 - 0.25 * ease(local * 2.5)})`;
+    const idx = CW.reduce((acc, w, i) => (t >= w.s - 0.05 ? i : acc), 0);
+    $('count').textContent = 3 - idx;
+    const lk = clamp01((t - CW[idx].s + 0.05) / 0.2);
+    $('count').style.transform = `scale(${1.3 - 0.3 * (1 - (1 - lk) ** 3)})`;
   }
   $('flash').style.opacity = t >= T0 ? Math.max(0, 0.85 - (t - T0) / 0.18) : 0;
-  show('timer', t, T0 + 0.1, 10.6, { pop: false });
+  show('timer', t, T0 + 0.1, L.outro.start - 0.15, { pop: false });
   $('tsec').textContent = Math.max(0, t - T0).toFixed(1);
-  show('fact', t, 4.3, 7.2);
-  const cap = caps.find(([a, b]) => t >= a && t <= b);
-  if (cap) { $('cap').innerHTML = cap[2]; show('cap', t, cap[0], cap[1]); } else $('cap').style.opacity = 0;
-  $('end').innerHTML = t < 11.7 ? 'Rubber is in <span class="y">almost everything</span> that moves.' : 'Follow for the next<br><span class="y">What if…?</span>';
-  show('end', t, 10.7, DURATION + 1, { pop: true });
-  if (t > 11.6 && t < 11.8) $('end').style.opacity = Math.abs(t - 11.7) / 0.1;
-  show('pill', t, 10.7, DURATION + 1, { pop: false });
+  show('fact', t, R1 + 0.1, L.brakes.start - 0.1);
+  $('cap').style.opacity = counting || t < L.hook.end + 0.1 ? 0 : 1;
+  captions(t);
+  show('pill', t, L.outro.start - 0.1, DURATION + 1, { pop: false });
 }
 
 const composer = new EffectComposer(renderer);
@@ -425,5 +426,10 @@ window.renderAt = (t) => {
   composer.render();
 };
 window.DURATION = DURATION;
-window.SFX = [{ t: T0, type: 'thump' }, { t: T0, type: 'scrape', dur: 5 }];
+window.SFX = [
+  { t: T0, type: 'thump' }, { t: T0, type: 'scrape', dur: 5 },
+  ...[R2, R3].map((c) => ({ t: c - 0.22, type: 'whoosh', dur: 0.4, gain: 0.35 })),
+  { t: L.outro.start - 0.1, type: 'chime' },
+];
+window.MUSIC = { style: 'beat', bpm: 116, roots: [55, 43.65, 49, 41.2], gain: 0.85 };
 document.fonts.ready.then(() => { window.renderAt(0); window.sceneReady = true; });
