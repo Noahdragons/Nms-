@@ -425,4 +425,5 @@ window.renderAt = (t) => {
   composer.render();
 };
 window.DURATION = DURATION;
+window.SFX = [{ t: T0, type: 'thump' }, { t: T0, type: 'scrape', dur: 5 }];
 document.fonts.ready.then(() => { window.renderAt(0); window.sceneReady = true; });

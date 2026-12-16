@@ -1,16 +1,31 @@
 # What if… shorts
 
-A vertical (1080×1920) short made entirely from code: a Three.js scene (`scene.js`)
-whose every frame is a pure function of time, rendered frame by frame in headless
-Chromium and encoded with ffmpeg (`render.cjs`).
+Vertical (1080×1920) shorts made entirely from code: a Three.js scene whose every
+frame is a pure function of time, narrated with a local TTS voice, rendered frame by
+frame in headless Chromium and encoded with ffmpeg.
 
 ```bash
 npm install
-node render.cjs --stills 1,4.5,9   # quick check frames -> out/still-*.jpg
-node render.cjs                    # full video -> out/whatif-rubber.mp4
+pip install piper-tts
+mkdir -p voices && curl -L https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-lessac-medium.tar.gz | tar xz -C voices
+
+node render.cjs moon --stills 1,9,15   # quick check frames -> out/moon/still-*.jpg
+node render.cjs moon                   # full video -> out/moon/moon.mp4
 ```
 
-Needs Node, ffmpeg and Playwright's Chromium.
+Needs Node, Python, ffmpeg and Playwright's Chromium.
 
-Fact on screen: a passenger tire is ~40% rubber by weight (natural ~14–19% + synthetic
-~24–27%), per tire-composition figures cited in US patents (e.g. US 10626275, US 12281221).
+## Layout
+
+- `scenes/<name>/scene.html`, `scene.js`: the scene. It exposes `window.renderAt(t)`, `DURATION`, `SFX` and `MUSIC`.
+- `scenes/<name>/script.json`: optional narration lines. Wrap words in `*stars*` to highlight them in captions.
+- `lib/`: shared caption, overlay and style code.
+- `render.cjs`: narration → timeline → frames → sound mix → MP4.
+- `LESSONS.md`: what has and hasn't worked so far. Read it before making the next video.
+
+## Videos
+
+| Scene | Facts and sources |
+|---|---|
+| `rubber` | A passenger tire is ~40% rubber by weight (natural ~14–19% + synthetic ~24–27%), per US patents citing industry data (US 10626275, US 12281221). |
+| `moon` | The Sun's tidal pull is about half the Moon's (NOAA Ocean Service). A full Moon gives ~0.05–0.3 lux vs ~0.002 lux of starlight (reference illuminance tables). Without the Moon, the axial tilt could swing chaotically (Laskar et al., Nature 1993; debated since). |

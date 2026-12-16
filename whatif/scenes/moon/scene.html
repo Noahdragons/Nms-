@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if the Moon disappeared?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  #count { top: 560px; font-weight: 900; font-size: 380px; }
+  .tag { position: absolute; opacity: 0; font-weight: 800; font-size: 30px; padding: 8px 16px; border-radius: 12px;
+         background: rgba(8,12,34,.85); border: 2px solid rgba(255,255,255,.18); white-space: nowrap; transform: translate(0, -50%); }
+  #clock { top: 270px; }
+  #clock .card { width: auto; display: inline-block; padding: 18px 34px; text-align: center; }
+  #clock .time { font-weight: 900; font-size: 84px; font-variant-numeric: tabular-nums; }
+  #clock .sub { font-weight: 800; font-size: 30px; color: #9aa3c7; }
+  #tiltRead { top: 270px; }
+  #tiltRead .card { width: auto; display: inline-block; text-align: center; padding: 18px 40px; }
+  #tiltRead .deg { font-weight: 900; font-size: 110px; font-variant-numeric: tabular-nums; }
+  #tiltRead .sub { font-weight: 800; font-size: 32px; color: #9aa3c7; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="flash"></div>
+
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+  <div class="layer shadow y" id="count">3</div>
+
+  <div class="layer card-wrap" id="cardDark"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="big">~100×</div>
+    <div class="t">darker on a full-moon night</div>
+    <div class="src">Full Moon ≈ 0.05–0.3 lux · clear starlit sky ≈ 0.002 lux<br>Source: reference illuminance values (Wikipedia, “Orders of magnitude: illuminance”)</div>
+  </div></div>
+
+  <div class="layer card-wrap" id="cardTide"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="big">½</div>
+    <div class="t">the Sun’s tidal pull, compared to the Moon’s.<br>Sun alone → tides <span class="y">~⅓</span> as big.</div>
+    <div class="src">Source: NOAA Ocean Service, “Tides and Water Levels”</div>
+  </div></div>
+
+  <div class="layer" id="clock"><div class="card">
+    <div class="time" id="clockTime">10:00 PM</div>
+    <div class="sub" id="clockSub">TIME-LAPSE · +0 h</div>
+  </div></div>
+  <div class="tag" id="tagOld">high tide <span class="red">with</span> Moon</div>
+  <div class="tag" id="tagNew">high tide <span class="y">without</span></div>
+
+  <div class="layer" id="tiltRead"><div class="card">
+    <div class="sub">EARTH’S TILT</div>
+    <div class="deg" id="tiltDeg">23°</div>
+    <div class="sub" id="tiltYears">today</div>
+  </div></div>
+  <div class="layer card-wrap" id="cardTilt" style="top:540px"><div class="card" style="padding:22px 34px">
+    <div class="src" style="margin:0">Today: 23.4° ± 1.3°. Without the Moon, models allow chaotic swings between ~0° and ~85° over millions of years (Laskar et al., <i>Nature</i>, 1993). Later studies suggest it may be less extreme.</div>
+  </div></div>
+
+  <div class="layer" id="captions"></div>
+</div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
