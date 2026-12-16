@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if you moved at the speed of light for one second?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  @font-face { font-family: PS2P; src: url(/node_modules/@fontsource/press-start-2p/files/press-start-2p-latin-400-normal.woff2); }
+  #stage { background: #0b0e2a; }
+  #px { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; image-rendering: pixelated; }
+  #captions { top: 1218px; font-family: PS2P, monospace; font-weight: 400; font-size: 60px; line-height: 1.25; padding: 0 40px; }
+  #captions .w { margin: 0 .2em; text-shadow: 6px 0 0 #000, -6px 0 0 #000, 0 6px 0 #000, 0 -6px 0 #000, 6px 6px 0 #000, -6px 6px 0 #000, 6px -6px 0 #000, -6px -6px 0 #000, 0 12px 0 #000; }
+  #captions .now { color: #ffd34a; }
+  #captions .hl { color: #7ff5ff; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="px" width="180" height="320"></canvas>
+  <div class="layer" id="captions"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

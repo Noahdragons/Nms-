@@ -111,3 +111,11 @@ A running log, updated after every video. Read it before making the next one.
 - The narration sits in a yellow caption box in the gutter between the panels (Bangers font, black text, red highlights). It reads as part of the comic and never covers a character.
 - The look: 6–10 px ink strokes, flat fills, halftone dot patterns (SVG `<pattern>` rotated 45°) for shading, ray-burst backgrounds, a multiply paper-grain canvas, and panels that slam in (scale 1.18→1, rotate −4°→0, white flash).
 - Best gag: a stat bar that breaks out of its panel (the tardigrade's 5,000 Gy bar shoots up through the top panel). Draw it in an unclipped overlay group.
+
+## Pixel art (`light`)
+- Draw into a 180×320 canvas and scale it ×6 with CSS `image-rendering: pixelated`. Everything snaps to the 6 px grid automatically. Use a fixed 16-colour palette, and shade with 4×4 Bayer dithering rather than gradients.
+- Pixel font text (Press Start 2P at 8 or 16 px): render it to an offscreen canvas, then threshold the alpha so there are no antialiased edges.
+- Planets are per-pixel spheres: value-noise continents and a dithered light term.
+- The game framing does the "spicing up": a HUD with a running timer, "WORLD 1-2 EARTH" level names, "PRESS START", "MOON CLEARED!", a LOADING bar for 100,000 years, and "CONTINUE? 9…" as the follow prompt.
+- New audio in render.cjs: a `chip` music style (square arpeggio, triangle bass) and a `blip` SFX (square wave with a pitch sweep).
+- Draw layers in order. In split screens, draw the lower panel first, so things growing in it (future towers) stay under the upper panel.

@@ -1,0 +1,12 @@
+{ "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 }, "lead": 0.1, "gap": 0.25, "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if you could move at the *speed of light*... for just *one second?*" },
+    { "id": "ready", "text": "Ready?", "pauseAfter": 0.25 },
+    { "id": "go", "text": "Go!", "pauseAfter": 0.2 },
+    { "id": "earth", "text": "In that one second, you lap the entire Earth... *seven and a half times.*" },
+    { "id": "moon", "text": "Keep going. One more second, and you blow past the *Moon.*" },
+    { "id": "sun", "text": "Eight minutes, you reach the *Sun.*", "pauseAfter": 0.2 },
+    { "id": "bad", "text": "Now the bad news. The nearest star is *four years* away. Crossing our galaxy takes *a hundred thousand years.*" },
+    { "id": "real", "text": "But here's the weird part. Near light speed, *your clock slows down.* You could cross the galaxy and age just a *few years.* Back home? A hundred thousand years have passed." },
+    { "id": "mom", "text": "So maybe call your mom first." },
+    { "id": "outro", "text": "Follow for more *what ifs!*" } ] }

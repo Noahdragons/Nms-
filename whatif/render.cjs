@@ -149,6 +149,10 @@ function sfxChain(fx, i, D) {
     case 'rumble': return { src: `anoisesrc=d=${D}:c=brown:a=0.8:r=44100:seed=${i + 1}`, chain: `lowpass=f=160,${env(`if(between(t,${t0},${t0 + d}),${1.2 * g}*sin(PI*(t-${t0})/${d}),0)`)}` };
     case 'crackle': return { src: `anoisesrc=d=${D}:c=white:a=0.6:r=44100:seed=${i + 1}`, chain: `highpass=f=2500,${env(`if(between(t,${t0},${t0 + d}),${0.6 * g}*(0.3+0.7*(t-${t0})/${d})*gt(sin(t*173)*sin(t*61+1),0.5),0)`)}` };
     case 'chime': return { src: `sine=f=${fx.f ?? 1318}:d=${D}:r=44100`, chain: env(`if(between(t,${t0},${t0 + 1.5}),${0.25 * g}*exp(-(t-${t0})*3),0)`) };
+    case 'blip': { // chiptune square-wave blip with a pitch sweep (coin / jump / power-up)
+      const f = fx.f ?? 660, sl = fx.slope ?? 1800, u = `(t-${t0})`;
+      return { src: `aevalsrc='2*gt(sin(2*PI*(${f}*${u}+0.5*${sl}*${u}*${u})),0)-1':s=44100:d=${D}`, chain: `lowpass=f=6000,${env(`if(between(t,${t0},${t0 + d}),${0.14 * g}*(1-(t-${t0})/${d}),0)`)}` };
+    }
     default: throw new Error('unknown sfx ' + fx.type);
   }
 }
@@ -166,6 +170,20 @@ function musicSrc(m, D) {
     const bass = `0.32*sin(2*PI*(${F})*t)*exp(-mod(t,${B}/2)*5)`;
     const stab = `0.06*(sin(2*PI*4*(${F})*t)+0.6*sin(2*PI*5.04*(${F})*t)+0.5*sin(2*PI*6*(${F})*t))*exp(-mod(t+${B}/2,${B})*7)`;
     return { src: `aevalsrc='0.5*(${kick}+${hat}+${tick}+${bass}+${stab})':s=44100:d=${D}`, chain: `afade=t=in:d=0.3,afade=t=out:st=${D - 1.2}:d=1.2,volume=${m.gain ?? 1}` };
+  }
+  if (m.style === 'chip') {
+    // 8-bit loop: square-wave arpeggio (root, 3rd, 5th, octave in 16ths), triangle bass, noise hats, kick.
+    const B = (60 / (m.bpm ?? 120)).toFixed(4);
+    const roots = m.roots ?? [110, 87.31, 130.81, 98];
+    const n = `mod(floor(t/(4*${B})),${roots.length})`;
+    const F = roots.reduceRight((acc, f, i) => (i === roots.length - 1 ? `${f}` : `if(eq(${n},${i}),${f},${acc})`), '');
+    const st = `mod(floor(t/(${B}/4)),4)`;
+    const mult = `if(eq(${st},0),2,if(eq(${st},1),2.52,if(eq(${st},2),3,4)))`;
+    const lead = `0.06*(2*gt(sin(2*PI*(${F})*${mult}*t),0)-1)*exp(-mod(t,${B}/4)*9)`;
+    const bass = `0.3*asin(sin(2*PI*(${F})/2*t))*0.6366*exp(-mod(t,${B}/2)*3)`;
+    const kick = `0.8*sin(2*PI*(45*mod(t,${B})+2.2*(1-exp(-mod(t,${B})*35))))*exp(-mod(t,${B})*9)`;
+    const hat = `0.08*(2*random(0)-1)*exp(-mod(t+${B}/2,${B})*50)`;
+    return { src: `aevalsrc='0.5*(${lead}+${bass}+${kick}+${hat})':s=44100:d=${D}`, chain: `lowpass=f=7000,afade=t=in:d=0.3,afade=t=out:st=${D - 1.2}:d=1.2,volume=${m.gain ?? 1}` };
   }
   const chord = m.chord ?? [110, 164.81, 220, 261.63];
   const sum = chord.map((f, k) => `${(1 / (k + 1)).toFixed(2)}*sin(2*PI*${f}*t+${k})`).join('+');
