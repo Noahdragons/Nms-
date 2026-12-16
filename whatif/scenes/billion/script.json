@@ -1,0 +1,14 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.12 },
+  "lead": 0.1,
+  "gap": 0.22,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "If you counted one number every second, nonstop... reaching a *million* takes about *eleven days.*" },
+    { "id": "q", "text": "So how long to reach a *billion?* A year? Maybe ten?" },
+    { "id": "reveal", "text": "Nope. *Thirty-one years!* With no sleep." },
+    { "id": "finish", "text": "Start counting today, and you'd finish in *twenty fifty-eight.*" },
+    { "id": "trillion", "text": "And a *trillion?* That's over *thirty-one thousand years.* When you started, *woolly mammoths* were still walking around!" },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}

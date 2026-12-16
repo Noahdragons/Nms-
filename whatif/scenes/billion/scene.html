@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if you counted to a billion?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  @font-face { font-family: Anton; src: url(/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2); }
+  #bg { position: absolute; inset: 0; }
+  #stack { position: absolute; left: 0; right: 0; top: 0; height: 1920px; }
+  .wd { position: absolute; font-family: Anton, sans-serif; text-transform: uppercase; white-space: nowrap; line-height: 1;
+        transform-origin: 50% 60%; will-change: transform, opacity; }
+  #counter { position: absolute; left: 0; right: 0; top: 1270px; text-align: center; font-family: Anton, sans-serif; opacity: 0; }
+  #counter .lab { font-family: Inter, sans-serif; font-weight: 800; font-size: 30px; letter-spacing: 6px; opacity: .75; }
+  #counter .num { font-size: 120px; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+  #counter .eq { font-size: 64px; }
+  #foot { position: absolute; left: 70px; right: 70px; top: 1560px; text-align: center; font-family: Inter, sans-serif; font-weight: 600;
+          font-size: 26px; opacity: 0; }
+  #mammoth { position: absolute; left: 290px; top: 1180px; width: 500px; opacity: 0; transform-origin: 50% 80%; }
+  .pill > span { border-radius: 0; background: #111; border: 3px solid #fff; font-family: Anton, sans-serif; font-weight: 400; font-size: 44px; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="stack"></div>
+  <div id="counter"><div class="lab" id="cLab">SECONDS COUNTED</div><div class="num" id="cNum">0</div><div class="eq" id="cEq"></div></div>
+  <svg id="mammoth" viewBox="0 0 200 150"><g id="mamG">
+    <ellipse cx="95" cy="70" rx="62" ry="45"/><circle cx="150" cy="52" r="30"/><ellipse cx="70" cy="40" rx="40" ry="26"/>
+    <path d="M168 60 C190 80 186 110 172 128 L162 124 C172 108 172 88 156 74 Z"/>
+    <path d="M158 80 C150 108 128 116 112 108" fill="none" stroke="#f4f1ea" stroke-width="7" stroke-linecap="round"/>
+    <rect x="45" y="95" width="22" height="48" rx="6"/><rect x="75" y="98" width="22" height="45" rx="6"/>
+    <rect x="105" y="98" width="22" height="45" rx="6"/><rect x="132" y="92" width="22" height="51" rx="6"/>
+    <path d="M34 72 C24 80 22 92 26 100" fill="none" stroke-width="6" stroke-linecap="round" id="tail"/>
+  </g></svg>
+  <div id="foot"></div>
+  <div class="layer pill" id="pill"><span id="pillText">WHAT IF YOU COUNTED TO A BILLION?</span></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
