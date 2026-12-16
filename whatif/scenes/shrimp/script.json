@@ -1,0 +1,18 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 },
+  "lead": 0.1,
+  "gap": 0.25,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if a *mantis shrimp* stepped into the ring with a *heavyweight champ?*" },
+    { "id": "red", "text": "In the red corner... Big Tony. Two hundred fifty pounds. Undefeated." },
+    { "id": "blue", "text": "In the blue corner... a shrimp. About as long as your hand. Has never heard of boxing." },
+    { "id": "r1", "text": "Round one. Tony throws his best punch, about *nine meters per second.*" },
+    { "id": "r1b", "text": "The shrimp punches back at *twenty-three.*", "pauseAfter": 0.3 },
+    { "id": "down", "text": "Tony is now lying down.", "pauseAfter": 0.3 },
+    { "id": "review", "text": "Tony asks for a review. The replay camera missed it." },
+    { "id": "real", "text": "And here's the real part. That club speeds up at around *ten thousand g's.* And every punch hits *twice.* The water bursts into bubbles that slam the target again." },
+    { "id": "final", "text": "Final record. Shrimp, one and oh. Tony is looking into ping pong." },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}

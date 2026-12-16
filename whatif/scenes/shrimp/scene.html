@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if a mantis shrimp boxed a heavyweight champ?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  #stage { background: #1c1236; }
+  svg#art { position: absolute; inset: 0; }
+  #stickers { position: absolute; left: 60px; top: 300px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .stk { transform-origin: 0 50%; font-weight: 900; font-size: 40px; padding: 10px 24px; border-radius: 12px; color: #1c1236; opacity: 0; letter-spacing: .5px; box-shadow: 0 6px 0 rgba(0,0,0,.35); }
+  .stamp { position: absolute; left: 50%; font-weight: 900; text-transform: uppercase; white-space: nowrap; opacity: 0;
+           border: 10px solid currentColor; border-radius: 22px; padding: 6px 30px; transform-origin: 50% 50%; }
+  #title { top: 170px; font-weight: 900; font-size: 68px; line-height: 1.05; padding: 0 60px; }
+  #title .w { color: #fff; } #title .p { color: #ff4f9a; } #title .o { color: #ffc53d; }
+  #tv { position: absolute; left: 290px; top: 330px; width: 500px; height: 330px; background: #0d0a1c; border: 14px solid #3a2f63; border-radius: 26px; opacity: 0; overflow: hidden; }
+  #tv .lab { position: absolute; left: 0; right: 0; top: 18px; text-align: center; font-weight: 900; font-size: 40px; color: #fff; }
+  #tvNoise { position: absolute; inset: 70px 20px 20px 20px; }
+  #score { top: 230px; opacity: 0; }
+  #score .box { display: inline-block; background: #fff; border-radius: 22px; padding: 18px 46px; box-shadow: 0 10px 0 rgba(0,0,0,.35); }
+  #score .big { font-weight: 900; font-size: 120px; color: #ff4f9a; line-height: 1; }
+  #score .sm { font-weight: 900; font-size: 34px; color: #1c1236; letter-spacing: 2px; }
+  #srcCard { top: 1460px; }
+  #srcCard .card { width: 940px; padding: 22px 30px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="art" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="world"></g><g id="fx"></g></svg>
+  <div class="layer" id="title"><span class="w">WHAT IF A</span> <span class="o">MANTIS SHRIMP</span><br><span class="w">BOXED A</span> <span class="p">HEAVYWEIGHT CHAMP?</span></div>
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+  <div id="stickers"></div>
+  <div id="tv"><div class="lab">UNDER REVIEW</div><canvas id="tvNoise" width="460" height="240"></canvas></div>
+  <div class="layer" id="score"><div class="box"><div class="big">SHRIMP 1-0</div><div class="sm">BY KNOCKOUT · ROUND 1</div></div></div>
+  <div class="stamp" id="stampKO" style="top:420px;font-size:170px;color:#ff4f9a">K.O.</div>
+  <div class="stamp" id="stampCam" style="top:700px;font-size:64px;color:#ffc53d">CAMERA MISSED IT</div>
+  <div class="stamp" id="stampPow" style="top:520px;font-size:150px;color:#ffc53d">POW!</div>
+  <div class="stamp" id="stampPow2" style="top:520px;font-size:120px;color:#3fd0ff">POW #2!</div>
+  <div class="layer card-wrap" id="srcCard"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="src" style="font-size:24px">Shrimp strike ~23 m/s, ~10,000 g, cavitation second hit: Patek, Korff &amp; Caldwell, Nature 2004; Patek &amp; Caldwell, J. Exp. Biol. 2005. Boxer max punch ~9 m/s: Piorkowski et al. 2011.</div>
+  </div></div>
+  <div class="layer" id="captions"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

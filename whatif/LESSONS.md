@@ -99,3 +99,9 @@ A running log, updated after every video. Read it before making the next one.
 - **Isometric diorama** (`crowd`): an orthographic camera along (1,1,1), pastel cut-away slabs with soil layers, and a CSS gradient behind a transparent canvas. Each tile drops in with a bounce on cuts. A dot texture needs dots of about 5+ px on screen to read as people.
 - USGS pages are blocked from this sandbox. I verified the facts through search results instead.
 - The comparison plan and metrics sheet are in `STYLE_TEST.md`.
+
+## Comedy format in flat motion (`shrimp`)
+- The format comes from the "Helen Keller vs LeBron" reference: a deadpan narrator, corner intros, stacking ✓/✗ sticker pills, rubber stamps (K.O., UNDER REVIEW), then a "real part" science twist and a final record. Rules: use fictional characters, not real celebrities, and the joke is the real science, never a person's disability.
+- Flat motion style: SVG shapes with no outlines, springy overshoot (`1 - e^(-d·t)·cos(f·t)`) on stickers and stamps, and a world-group camera with hard cuts between wide and close-up shots.
+- Wide framing: put the ring floor right above the captions (`cy = FLOOR - 220/s`) and fill the space below with a foreground crowd silhouette. Otherwise the bottom half is empty mat.
+- Stickers go top-left, so the characters on the right stay clear.

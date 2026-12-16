@@ -18,6 +18,7 @@ Eight videos, five art styles. Everything else stays the same in every video, so
 | 6 | Counting to a billion | **Kinetic type** | 22.3 s | `out/billion/billion.mp4` |
 | 7 | All Earth's water as one ball | **Anime / cel-shaded** | 22.2 s | `out/water/water.mp4` |
 | 8 | Everyone shoulder to shoulder | **Isometric diorama** | 19.5 s | `out/crowd/crowd.mp4` |
+| 9 | Mantis shrimp vs heavyweight champ | **Flat motion + comedy format** | 39 s | `out/shrimp/shrimp.mp4` |
 
 ## How to post them so the comparison is fair
 1. **One a day, at the same time.** Pick the hour your audience is most active and keep it.
