@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if we built an elevator to space?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  @font-face { font-family: Arch; src: url(/node_modules/@fontsource/architects-daughter/files/architects-daughter-latin-400-normal.woff2); }
+  @font-face { font-family: Mono; src: url(/node_modules/@fontsource/share-tech-mono/files/share-tech-mono-latin-400-normal.woff2); }
+  #stage { background: #0f4c9c; }
+  svg#art { position: absolute; inset: 0; }
+  #captions { top: 1232px; font-family: Arch, sans-serif; font-weight: 400; font-size: 88px; line-height: 1.1; }
+  #captions .w { color: #eaf3ff; text-shadow: 0 5px 0 rgba(4,22,60,.7); }
+  #captions .now { color: #ffd84a; }
+  #captions .hl { color: #ffd84a; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs id="defs">
+      <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#1a62bd"/><stop offset="1" stop-color="#0a3778"/></radialGradient>
+      <pattern id="g1" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#cfe3ff" stroke-opacity=".10" stroke-width="1.2"/></pattern>
+      <pattern id="g2" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#cfe3ff" stroke-opacity=".20" stroke-width="2"/></pattern>
+    </defs>
+    <rect width="1080" height="1920" fill="url(#vig)"/>
+    <rect width="1080" height="1920" fill="url(#g1)"/>
+    <rect width="1080" height="1920" fill="url(#g2)"/>
+    <g id="world"></g>
+    <g id="frame"></g>
+    <g id="cursor"></g>
+  </svg>
+  <div class="layer" id="captions"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

@@ -134,3 +134,9 @@ A running log, updated after every video. Read it before making the next one.
 - Dot globe: fibonacci-sphere points (land dots bigger and pink, water dots cyan). The oceans migrate by switching each dot's state with a per-dot delay. Day/night is a per-dot light factor.
 - Glitch on the big beats: copy the frame and redraw random horizontal slices shifted sideways, plus a faint offset copy.
 - New `wave` music style in render.cjs: saw bass in 8ths, detuned saw pad, kick and noise clap.
+
+## Blueprint (`elevator`)
+- It reuses the whiteboard stroke and write-on engine. The hand is swapped for a CAD crosshair (full-width thin lines, a yellow box and live X/Y coordinates), and there's a fixed drawing frame and title block that updates per sheet ("SHEET 2 OF 6", "SCALE: TRUE").
+- Draw one sheet to true scale (Earth R = 55 px → GEO at 6.6 R, counterweight at 16 R) and say so in the title block. That's a credibility hook.
+- Blueprint paper: a radial blue gradient plus two SVG grid patterns (24 px and 120 px). Use the hand-lettered Architects Daughter font for notes, Share Tech Mono for dimensions, and yellow for key numbers.
+- Keep the title-block fields short: a long sheet title ran into the sheet-number cell.

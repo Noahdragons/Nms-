@@ -1,0 +1,11 @@
+{ "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 }, "lead": 0.1, "gap": 0.25, "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if we built an *elevator* to space?" },
+    { "id": "plan", "text": "Here's the blueprint. One cable, anchored at the equator, going straight up *thirty-six thousand kilometers.*" },
+    { "id": "why", "text": "Why there? At that height, one orbit takes exactly *one day.* So the station floats over the same spot, turning with the Earth." },
+    { "id": "counter", "text": "Then the cable keeps going, to a counterweight almost *a hundred thousand kilometers* out, to keep it tight." },
+    { "id": "problem", "text": "Problem: steel would *snap* under its own weight. You'd need *carbon nanotubes*... and we can't make them that long. Yet." },
+    { "id": "ride", "text": "The ride? At two hundred kilometers an hour... about a *week* to the station." },
+    { "id": "real", "text": "Here's the real part. This idea is from *eighteen ninety-five*, when a Russian scientist saw the Eiffel Tower and thought... taller. And a Japanese company plans to build one by *twenty fifty.*" },
+    { "id": "end", "text": "So... pack snacks." },
+    { "id": "outro", "text": "Follow for more *what ifs!*" } ] }
