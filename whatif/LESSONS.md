@@ -9,7 +9,7 @@ A running log, updated after every video. Read it before making the next one.
 | Three.js scene, every frame a pure function of `t` | ✅ works | Frames render in any order; stills for checks are instant. |
 | Headless Chromium + SwiftShader rendering | ✅ works | ~0.3–0.5 s per 1080×1920 frame with bloom on 4 CPU cores. |
 | Bloom (UnrealBloomPass) | ✅ works | Makes sparks, lamps, the Moon and windows glow. Keep the threshold high (≥0.9) or everything washes out. |
-| Piper TTS voice (`en-us-lessac-medium`) | ✅ works | Downloaded from GitHub releases (Hugging Face is blocked here). Claude can't hear it, so a person must judge the quality. |
+| Piper TTS voice (`en-us-lessac-medium`) | ✅ approved | The owner listened and likes it, so keep this voice. Downloaded from GitHub releases (Hugging Face is blocked here). |
 | Voice-driven timeline | ✅ works | `script.json` → one WAV per line → `timeline.json`. Shots and events key off spoken words, so changing the script re-times the whole video. |
 | Word timing | ✅ works | Phrase boundaries snap to real pauses in the audio (silencedetect), and the words in between are interpolated. Piper pauses where it wants, not always at commas: never assume one pause per punctuation mark. |
 | Karaoke captions (3 words max, current word yellow) | ✅ works | `*word*` in the script = always highlighted. |
