@@ -76,3 +76,11 @@ A running log, updated after every video. Read it before making the next one.
 - Rubber is now voice-driven too: the vanish moment `T0` is the start of the spoken "Gone!", and every shot is keyed to words.
 - A dolly along parked cars mostly catches the gaps between them. A held shot on one car with a clear visual (the red car on bare rims) reads better.
 - Check where the subject sits against the fact card (top 25–50 %) and the captions (about 63 %). The subject belongs in the band between them.
+
+## Ants vs humans (and the "9 animation styles" reference video)
+- The owner sent a second reference: one tiny story rendered in 9 styles, each from a one-line style prompt (paper cutout, chalkboard, claymation, isometric, collage, low-poly 3D, anime, flat motion, kinetic type). It ends with "Which one would you post? Comment the number."
+- Used from it: **kinetic type** in the hook ("EVERY HUMAN · VS · EVERY ANT" slams in word by word) and a **comment prompt** before the reveal ("Comment your guess").
+- Still to try: a different art style per video, so the channel isn't always blocky 3D.
+- The best premises bust a myth: "ants outweigh humans" is a popular claim, and the data says the opposite (ants ≈ ⅕ of human biomass). A second twist (ants beat all wild birds and mammals) gives the video a final payoff.
+- Wide objects like a balance scale don't fit a 9:16 frame head-on. Shoot at a ~40° diagonal so the width foreshortens and the camera can come closer.
+- Piles of things landing: sort heap points by height and give each a landing time, so the mound fills bottom-up. A pure-function fall (½gΔt²) keeps frames renderable in any order.

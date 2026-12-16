@@ -1,0 +1,15 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.12 },
+  "lead": 0.1,
+  "gap": 0.22,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "Every *human* on Earth goes on this side of the scale... and every *ant* on Earth goes on that side." },
+    { "id": "q", "text": "Which side wins? Comment your guess. Ants... or humans?" },
+    { "id": "drop", "text": "Okay. Let go!", "pauseAfter": 0.5 },
+    { "id": "reveal", "text": "Humans! And it's not even close. All the ants together weigh only about *one fifth* as much as us." },
+    { "id": "count", "text": "Even though there are around *twenty quadrillion* ants. That's *two and a half million* for every single person!" },
+    { "id": "twist", "text": "But swap us for every wild bird and mammal on the planet... and the *ants win!*" },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}

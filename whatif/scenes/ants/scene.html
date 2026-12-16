@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if every ant and every human stood on one scale?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  .tag { position: absolute; opacity: 0; font-weight: 900; font-size: 40px; padding: 10px 20px; border-radius: 14px;
+         background: rgba(8,12,34,.86); border: 2px solid rgba(255,255,255,.2); white-space: nowrap; transform: translate(-50%, -50%); }
+  #slam { top: 230px; font-weight: 900; line-height: .95; letter-spacing: -2px; text-transform: uppercase; opacity: 1; }
+  #slam div { opacity: 0; text-shadow: 0 8px 0 rgba(0,0,0,.6), 0 0 40px rgba(0,0,0,.55); }
+  #slamA { font-size: 112px; color: #7cc4ff; }
+  #slamV { font-size: 96px; color: #fff; margin: 14px 0; }
+  #slamB { font-size: 112px; color: #ff8a3d; }
+  #perPerson { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+  <div class="layer" id="slam"><div id="slamA">Every human</div><div id="slamV">vs</div><div id="slamB">Every ant</div></div>
+
+  <div class="tag" id="tagL">ALL HUMANS</div>
+  <div class="tag" id="tagR">ALL ANTS</div>
+
+  <div class="layer card-wrap" id="cardReveal"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="big">ants ≈ <span class="y">⅕</span> of us</div>
+    <div class="t">all ants ≈ 12 Mt of carbon<br>all humans ≈ 60 Mt of carbon</div>
+    <div class="src">Ants: Schultheiss et al., PNAS 2022 · Humans: Bar-On et al., PNAS 2018 (dry biomass, as carbon)</div>
+  </div></div>
+
+  <div class="layer card-wrap" id="cardCount"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="t" style="margin-top:6px">ants on Earth ≈ <span class="y">20,000,000,000,000,000</span></div>
+    <div class="big" id="perPerson">0</div>
+    <div class="t">ants for every person</div>
+    <div class="src">20 quadrillion ants (Schultheiss et al., PNAS 2022) ÷ 8.1 billion people ≈ 2.5 million</div>
+  </div></div>
+
+  <div class="layer card-wrap" id="cardTwist"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="t" style="font-size:52px">ants <span class="y">outweigh</span> all wild birds<br>and wild mammals combined</div>
+    <div class="src">Schultheiss et al., “The abundance, biomass, and distribution of ants on Earth”, PNAS 2022</div>
+  </div></div>
+
+  <div class="layer" id="captions"></div>
+</div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
