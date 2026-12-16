@@ -105,3 +105,9 @@ A running log, updated after every video. Read it before making the next one.
 - Flat motion style: SVG shapes with no outlines, springy overshoot (`1 - e^(-d·t)·cos(f·t)`) on stickers and stamps, and a world-group camera with hard cuts between wide and close-up shots.
 - Wide framing: put the ring floor right above the captions (`cy = FLOOR - 220/s`) and fill the space below with a foreground crowd silhouette. Otherwise the bottom half is empty mat.
 - Stickers go top-left, so the characters on the right stay clear.
+
+## Comic book style (`tardigrade`)
+- Two panels stacked (top and bottom, 1000×770) suit a versus format: one character per panel, each reacting to the same round. Full-height splash panels work for the hook and the "real life" beat.
+- The narration sits in a yellow caption box in the gutter between the panels (Bangers font, black text, red highlights). It reads as part of the comic and never covers a character.
+- The look: 6–10 px ink strokes, flat fills, halftone dot patterns (SVG `<pattern>` rotated 45°) for shading, ray-burst backgrounds, a multiply paper-grain canvas, and panels that slam in (scale 1.18→1, rotate −4°→0, white flash).
+- Best gag: a stat bar that breaks out of its panel (the tardigrade's 5,000 Gy bar shoots up through the top panel). Draw it in an unclipped overlay group.

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if a tardigrade and an astronaut had a survival contest?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  @font-face { font-family: Bangers; src: url(/node_modules/@fontsource/bangers/files/bangers-latin-400-normal.woff2); }
+  #stage { background: #f3e7c9; }
+  svg#art { position: absolute; inset: 0; }
+  #grain { mix-blend-mode: multiply; opacity: .35; pointer-events: none; }
+  /* narration lives in a classic yellow caption box in the gutter between panels */
+  #capBox { position: absolute; left: 50px; right: 50px; top: 906px; height: 148px; background: #ffe14d;
+            border: 8px solid #141414; box-shadow: 10px 10px 0 #141414; }
+  #captions { top: 922px; font-family: Bangers, sans-serif; font-weight: 400; font-size: 104px; letter-spacing: 2px; line-height: 1.0; }
+  #captions .w { color: #141414; text-shadow: none; }
+  #captions .now { color: #141414; }
+  #captions .hl { color: #e0201b; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="art" width="1080" height="1920" viewBox="0 0 1080 1920"><defs id="defs"></defs><g id="pages"></g><g id="over"></g></svg>
+  <canvas id="grain" width="540" height="960" style="width:1080px;height:1920px"></canvas>
+  <div id="capBox"></div>
+  <div class="layer" id="captions"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

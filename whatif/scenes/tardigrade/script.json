@@ -1,0 +1,13 @@
+{ "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 }, "lead": 0.1, "gap": 0.25, "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if a *tardigrade* and an *astronaut* had a survival contest... in space?" },
+    { "id": "red", "text": "In the red corner... Commander Dave. Ten years of training. A suit worth millions." },
+    { "id": "blue", "text": "In the blue corner... a tardigrade. Half a millimeter long. Looks like a gummy bear with eight legs." },
+    { "id": "r1", "text": "Round one. No suit. Just the *vacuum of space.*" },
+    { "id": "r1b", "text": "Dave stays awake for about *fifteen seconds.* Then he would like his suit back.", "pauseAfter": 0.2 },
+    { "id": "r1c", "text": "The tardigrade dries itself into a tiny ball... and waits.", "pauseAfter": 0.2 },
+    { "id": "r2", "text": "Round two. Radiation. Five gray is deadly for a human. The tardigrade takes *five thousand.*", "pauseAfter": 0.2 },
+    { "id": "r3", "text": "Round three. Minus *two hundred seventy-two* degrees. Dave has questions.", "pauseAfter": 0.2 },
+    { "id": "real", "text": "And here's the real part. In twenty oh seven, tardigrades rode on the *outside* of a spacecraft for days. Some came back *alive.*" },
+    { "id": "final", "text": "Final score. Tardigrade, three and oh. Dave is keeping the suit on." },
+    { "id": "outro", "text": "Follow for more *what ifs!*" } ] }
