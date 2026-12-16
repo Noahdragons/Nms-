@@ -137,6 +137,7 @@ function sfxChain(fx, i, D) {
     case 'whoosh': return { src: `anoisesrc=d=${D}:c=pink:a=0.6:r=44100:seed=${i + 1}`, chain: `bandpass=f=900:width_type=o:w=2,${env(`if(between(t,${t0},${t0 + d}),${0.9 * g}*pow(sin(PI*(t-${t0})/${d}),2),0)`)}` };
     case 'swell': return { src: `anoisesrc=d=${D}:c=brown:a=0.7:r=44100:seed=${i + 1}`, chain: `lowpass=f=600,${env(`if(between(t,${t0 - d},${t0}),${0.9 * g}*pow((t-${t0 - d})/${d},3),0)`)}` };
     case 'rumble': return { src: `anoisesrc=d=${D}:c=brown:a=0.8:r=44100:seed=${i + 1}`, chain: `lowpass=f=160,${env(`if(between(t,${t0},${t0 + d}),${1.2 * g}*sin(PI*(t-${t0})/${d}),0)`)}` };
+    case 'crackle': return { src: `anoisesrc=d=${D}:c=white:a=0.6:r=44100:seed=${i + 1}`, chain: `highpass=f=2500,${env(`if(between(t,${t0},${t0 + d}),${0.6 * g}*(0.3+0.7*(t-${t0})/${d})*gt(sin(t*173)*sin(t*61+1),0.5),0)`)}` };
     case 'chime': return { src: `sine=f=${fx.f ?? 1318}:d=${D}:r=44100`, chain: env(`if(between(t,${t0},${t0 + 1.5}),${0.25 * g}*exp(-(t-${t0})*3),0)`) };
     default: throw new Error('unknown sfx ' + fx.type);
   }

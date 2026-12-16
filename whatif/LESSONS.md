@@ -28,6 +28,18 @@ A running log, updated after every video. Read it before making the next one.
 - **The camera can end up inside things** (cars, lamps). Check the camera path against object positions.
 - **Lamps near the camera bloom into huge blobs.** Remove or dim them along the camera path.
 
+- **Bloom + a glow sprite blow out close-ups.** A bright object filling the frame needs its own lower brightness and exposure, and no glow sprite.
+- **Faces matter.** Blocky heads without eyes read as backs of heads; two eye boxes and a mouth that drops make a reaction shot work.
+- **Small light sources in the dark** (a phone screen with a point light) give a dark scene a focal point.
+- **3D-to-screen labels must refresh the camera matrix** before projecting (`cam.updateMatrixWorld()`), or they land in the previous frame's position, which is wildly wrong right after a cut.
+
+## Pacing lessons (moon remake)
+
+- **Hook in the first second:** open on the subject in close-up, already doing something wrong (the Moon flickering), with a line that states the stakes ("In three seconds, the Moon disappears").
+- **Cut on spoken words:** one shot per countdown number, and the key event (the vanishing) in close-up. 12 cuts in 27 s instead of 4 felt far more alive in the frames.
+- **A whoosh on every cut and a crackle under the hook** tie the sound to the edit.
+- **Reaction shots** (people's faces) between effect shots make it feel like a story, not a slideshow.
+
 ## Content lessons
 
 - **Verify every on-screen number and cite where it came from.** Popular figures are often misattributed (the "46%" sun/moon tide figure is AccuWeather's, not NOAA's; NOAA says "about half").

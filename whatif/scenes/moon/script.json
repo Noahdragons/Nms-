@@ -1,15 +1,38 @@
 {
   "lengthScale": 0.95,
-  "lead": 0.35,
+  "lead": 0.15,
   "gap": 0.3,
   "tail": 1.6,
   "lines": [
-    { "id": "hook",  "text": "What if the *Moon* just vanished? Right now?" },
-    { "id": "count", "text": "Three. Two. One.", "pauseAfter": 0.15 },
-    { "id": "gone",  "text": "Gone. Not exploded. Just *gone.*", "pauseAfter": 0.5 },
-    { "id": "dark",  "text": "First, the nights. A full moon night gets about *a hundred times* darker." },
-    { "id": "tides", "text": "Then the oceans. The Sun's pull on the tides is only about *half* the Moon's. So tides shrink to roughly *a third.*" },
-    { "id": "tilt",  "text": "And over millions of years, Earth's tilt could start *swinging wildly.* Seasons, scrambled." },
-    { "id": "outro", "text": "Follow for the next *what if.*" }
+    {
+      "id": "hook",
+      "text": "In three seconds, the *Moon* disappears."
+    },
+    {
+      "id": "count",
+      "text": "Three. Two. One.",
+      "pauseAfter": 0.15
+    },
+    {
+      "id": "gone",
+      "text": "Gone. Not exploded. Just *gone.*",
+      "pauseAfter": 0.5
+    },
+    {
+      "id": "dark",
+      "text": "First, the nights. A full moon night gets about *a hundred times* darker."
+    },
+    {
+      "id": "tides",
+      "text": "Then the oceans. The Sun's pull on the tides is only about *half* the Moon's. So tides shrink to roughly *a third.*"
+    },
+    {
+      "id": "tilt",
+      "text": "And over millions of years, Earth's tilt could start *swinging wildly.* Seasons, scrambled."
+    },
+    {
+      "id": "outro",
+      "text": "Follow for the next *what if.*"
+    }
   ]
 }
