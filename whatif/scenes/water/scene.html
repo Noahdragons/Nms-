@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if all of Earth's water were one ball?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  .tag { position: absolute; opacity: 0; font-weight: 900; font-size: 44px; padding: 8px 20px; border-radius: 40px;
+         background: #fff; color: #10204a; border: 5px solid #10204a; white-space: nowrap; transform: translate(-50%, -50%); }
+  .card { background: #fff; color: #10204a; border: 6px solid #10204a; border-radius: 30px; box-shadow: 10px 12px 0 #10204a; }
+  .card .k { color: #4a6fb5; } .card .big { color: #1f7ae0; } .card .src { color: #5a6a8a; }
+  .pill > span { background: #fff; color: #10204a; border: 5px solid #10204a; border-radius: 40px; }
+  .pill .y { color: #1f7ae0; }
+  #speed { position: absolute; inset: 0; opacity: 0; }
+  #bigQ { top: 520px; font-weight: 900; font-size: 280px; color: #fff; -webkit-text-stroke: 10px #10204a; paint-order: stroke; }
+  #road { position: absolute; height: 16px; background: #10204a; border-radius: 8px; opacity: 0; transform-origin: 0 50%; }
+  #car { position: absolute; width: 130px; opacity: 0; transform: translate(-50%, -100%); }
+  #roadLab { position: absolute; font-weight: 900; font-size: 46px; color: #fff; -webkit-text-stroke: 8px #10204a; paint-order: stroke; transform: translate(-50%, 0); opacity: 0; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <svg id="speed" viewBox="0 0 1080 1920"></svg>
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+  <div class="layer" id="bigQ">?</div>
+  <div class="tag" id="tagBall">1,385 km</div>
+  <div class="tag" id="tagMoon">Moon · 3,474 km</div>
+  <div class="tag" id="tagDrop">56 km</div>
+  <div id="road"></div>
+  <svg id="car" viewBox="0 0 130 70"><path d="M10 48 L16 30 L40 26 L54 10 L92 10 L108 28 L122 32 L124 48 Z" fill="#ff4b5c" stroke="#10204a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M58 16 L88 16 L98 28 L50 28 Z" fill="#bfe6ff" stroke="#10204a" stroke-width="4"/>
+    <circle cx="38" cy="50" r="12" fill="#10204a"/><circle cx="98" cy="50" r="12" fill="#10204a"/><circle cx="38" cy="50" r="5" fill="#fff"/><circle cx="98" cy="50" r="5" fill="#fff"/></svg>
+  <div id="roadLab">56 km ≈ 56 min at 60 km/h</div>
+
+  <div class="layer card-wrap" id="cardBall"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="big">≈ 1,385 km wide</div>
+    <div class="t">all of Earth's water, ~1.386 billion km³<br>the Moon: 3,474 km wide → ball ≈ 40%</div>
+    <div class="src">USGS Water Science School, “How much water is there on Earth?”</div>
+  </div></div>
+  <div class="layer card-wrap" id="cardDrop"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="big">≈ 56 km wide</div>
+    <div class="t">all the fresh water in lakes and rivers<br>(~93,100 km³ as one ball)</div>
+    <div class="src">USGS “all of Earth's water in a sphere” graphic; sphere diameter = ∛(6V/π)</div>
+  </div></div>
+
+  <div class="layer" id="captions"></div>
+</div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.12 },
+  "lead": 0.1,
+  "gap": 0.22,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "Take *every drop* of water on Earth... oceans, lakes, even the clouds... and pull it all into one ball." },
+    { "id": "q", "text": "How big is it? Bigger than the Moon?" },
+    { "id": "reveal", "text": "Nope! It's only about *fourteen hundred kilometers* wide. Less than *half* the Moon!" },
+    { "id": "lakes", "text": "Now, every lake and river on the planet? Just a tiny droplet, *fifty-six kilometers* wide." },
+    { "id": "twist", "text": "You could *drive across it* in under an hour." },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}
