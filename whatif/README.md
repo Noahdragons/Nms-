@@ -29,3 +29,4 @@ Needs Node, Python, ffmpeg and Playwright's Chromium.
 |---|---|
 | `rubber` | A passenger tire is ~40% rubber by weight (natural ~14–19% + synthetic ~24–27%), per US patents citing industry data (US 10626275, US 12281221). |
 | `moon` | The Sun's tidal pull is about half the Moon's (NOAA Ocean Service). A full Moon gives ~0.05–0.3 lux vs ~0.002 lux of starlight (reference illuminance tables). Without the Moon, the axial tilt could swing chaotically (Laskar et al., Nature 1993; debated since). |
+| `gold` | ~219,900 t of gold mined in history (World Gold Council). Density 19.32 t/m³ → ~22.5 m cube. Eiffel Tower 10,100 t (toureiffel.paris). ~3,660 t mined in 2024 (World Gold Council) → ~12.5 cm/year of growth. |

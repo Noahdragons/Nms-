@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if all the gold ever mined was one cube?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  .tag { position: absolute; opacity: 0; font-weight: 900; font-size: 46px; padding: 10px 20px; border-radius: 14px;
+         background: rgba(8,12,34,.86); border: 2px solid rgba(255,255,255,.2); white-space: nowrap; transform: translate(-50%, -50%); }
+  #eiffels { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; margin-top: 18px; }
+  #eiffels svg { width: 100%; height: 86px; opacity: 0.15; transform-origin: 50% 100%; }
+  #year { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+
+  <div class="tag" id="tagCube">22.5 m</div>
+  <div class="tag" id="tagBldg">≈ 30 m</div>
+
+  <div class="layer card-wrap" id="cardSize"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="big">~219,900 t</div>
+    <div class="t">of gold mined in all of history</div>
+    <div class="src">÷ 19.32 t per m³ = ~11,400 m³ → a cube ~22.5 m wide<br>Source: World Gold Council, “How much gold has been mined” (end-2025)</div>
+  </div></div>
+
+  <div class="layer card-wrap" id="cardWeight"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="big"><span id="eiffelN">0</span> × <svg viewBox="0 0 40 80" style="height:96px;vertical-align:-8px"><path fill="#ffd23f" d="M20 0 L22 18 L24 34 L30 52 L38 80 L28 80 Q20 62 12 80 L2 80 L10 52 L16 34 L18 18 Z"/></svg></div>
+    <div class="t">Eiffel Towers of weight</div>
+    <div id="eiffels"></div>
+    <div class="src">Eiffel Tower: 10,100 t (toureiffel.paris) · 219,900 t ÷ 10,100 t ≈ 22</div>
+  </div></div>
+
+  <div class="layer card-wrap" id="cardGrowth"><div class="card" style="text-align:center">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="big" id="year">2026</div>
+    <div class="t">cube side: <span class="y" id="side">22.50 m</span> · +12.5 cm / year</div>
+    <div class="src">~3,660 t mined in 2024 (World Gold Council) ≈ 189 m³ of new gold a year</div>
+  </div></div>
+
+  <div class="layer" id="captions"></div>
+</div>
+<script>
+  const e = document.getElementById('eiffels');
+  for (let i = 0; i < 22; i++) e.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 40 80"><path fill="#ffd23f" d="M20 0 L22 18 L24 34 L30 52 L38 80 L28 80 Q20 62 12 80 L2 80 L10 52 L16 34 L18 18 Z"/></svg>');
+</script>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

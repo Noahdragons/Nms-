@@ -40,6 +40,15 @@ A running log, updated after every video. Read it before making the next one.
 - **A whoosh on every cut and a crackle under the hook** tie the sound to the edit.
 - **Reaction shots** (people's faces) between effect shots make it feel like a story, not a slideshow.
 
+## Lessons from the gold video
+
+- **City scenes need open space for cameras.** Building blocks around a small plaza put most cameras inside walls. Leave a big open square (3 blocks wide), keep aerials above the tallest roof, and check every camera path against building positions.
+- **Polished metal reflects the sun as a full-frame glare** when the camera crosses the mirror angle. Orbit on the side away from the sun's reflection and use roughness ≥ 0.35.
+- **Side-by-side size comparisons need both objects in frame** in 9:16. Put them close together (≈20 m gap) and use a wider lens (fov ~74).
+- **Show growth, don't just state it:** a glowing new layer each "year" plus a ruler made a 12 cm change visible.
+- **"Smaller than you think" twists** are cheap to stage and easy to verify (a volume from a mass and a density).
+- **Rendering cost:** shadows + an environment map + 3 instanced meshes ≈ 0.8 s per frame (about 9 min for 22 s).
+
 ## Content lessons
 
 - **Verify every on-screen number and cite where it came from.** Popular figures are often misattributed (the "46%" sun/moon tide figure is AccuWeather's, not NOAA's; NOAA says "about half").

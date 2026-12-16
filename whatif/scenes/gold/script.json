@@ -1,0 +1,14 @@
+{
+  "lengthScale": 0.95,
+  "lead": 0.15,
+  "gap": 0.3,
+  "tail": 1.6,
+  "lines": [
+    { "id": "hook",   "text": "Every piece of *gold* ever mined. Melted into one cube." },
+    { "id": "q",      "text": "How big would it be?" },
+    { "id": "reveal", "text": "About *twenty-two meters* wide. Shorter than this office building." },
+    { "id": "weight", "text": "But it weighs about *two hundred twenty thousand tonnes.* That's around *twenty-two Eiffel Towers.*" },
+    { "id": "growth", "text": "And mines dig up about thirty-six hundred tonnes more every year. The cube grows just *twelve centimeters.*" },
+    { "id": "outro",  "text": "Follow for the next *what if.*" }
+  ]
+}
