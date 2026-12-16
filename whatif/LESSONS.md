@@ -119,3 +119,11 @@ A running log, updated after every video. Read it before making the next one.
 - The game framing does the "spicing up": a HUD with a running timer, "WORLD 1-2 EARTH" level names, "PRESS START", "MOON CLEARED!", a LOADING bar for 100,000 years, and "CONTINUE? 9…" as the follow prompt.
 - New audio in render.cjs: a `chip` music style (square arpeggio, triangle bass) and a `blip` SFX (square wave with a pitch sweep).
 - Draw layers in order. In split screens, draw the lower panel first, so things growing in it (future towers) stay under the upper panel.
+
+## Whiteboard doodle (`blackhole`)
+- Strokes are SVG paths revealed with `stroke-dasharray = length` and an animated `stroke-dashoffset`. Multi-subpath paths (arrows, stick figures) draw in order automatically.
+- Wobble: Catmull-Rom curves through jittered points, and circles that overshoot their start by ~0.35 rad, like a real marker.
+- Text is written on by widening a clipPath rect from left to right.
+- The hand follows the pen: `getPointAtLength()` mapped through `getCTM()`, which includes camera pans. Between strokes it glides to the next start. For gaps over 1.4 s it leaves the frame.
+- One long board with the camera panning sideways per section reads better than erasing.
+- Captions: black handwriting font, with a yellow highlighter swipe on the current word.

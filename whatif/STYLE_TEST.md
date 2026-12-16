@@ -21,6 +21,7 @@ Eight videos, five art styles. Everything else stays the same in every video, so
 | 9 | Mantis shrimp vs heavyweight champ | **Flat motion + comedy format** | 39 s | `out/shrimp/shrimp.mp4` |
 | 10 | Tardigrade vs astronaut | **Comic book + comedy format** | 49.7 s | `out/tardigrade/tardigrade.mp4` |
 | 11 | Speed of light for one second | **Pixel art (retro game)** | 34.1 s | `out/light/light.mp4` |
+| 12 | Falling into a black hole | **Whiteboard doodle** | 42.5 s | `out/blackhole/blackhole.mp4` |
 
 ## How to post them so the comparison is fair
 1. **One a day, at the same time.** Pick the hour your audience is most active and keep it.

@@ -1,0 +1,12 @@
+{ "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 }, "lead": 0.1, "gap": 0.25, "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if you fell into a *black hole?*" },
+    { "id": "pick", "text": "First, pick your black hole. Because size matters." },
+    { "id": "small", "text": "A small one is only about as wide as a *city.* Its gravity pulls your feet way harder than your head..." },
+    { "id": "spag", "text": "So you get stretched into a noodle. Scientists really call this *spaghettification.*", "pauseAfter": 0.2 },
+    { "id": "big", "text": "So pick a giant one. Like the one in the middle of our galaxy. *Four million* times heavier than the Sun." },
+    { "id": "cross", "text": "You cross the edge, the *event horizon*... and you feel *nothing.*", "pauseAfter": 0.2 },
+    { "id": "friend", "text": "But your friend, watching from far away, sees you slow down... and *freeze* at the edge. Slowly fading away." },
+    { "id": "real", "text": "Here's the wild part. Inside, every direction points to the center. Escaping is as impossible as going back to *yesterday.*" },
+    { "id": "end", "text": "So maybe... just look at it from far away." },
+    { "id": "outro", "text": "Follow for more *what ifs!*" } ] }

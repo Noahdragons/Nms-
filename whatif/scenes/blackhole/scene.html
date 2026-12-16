@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if you fell into a black hole?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  @font-face { font-family: Hand; src: url(/node_modules/@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2); }
+  #stage { background: #fcfcf9; }
+  svg#art { position: absolute; inset: 0; }
+  #captions { top: 1222px; font-family: Hand, sans-serif; font-weight: 400; font-size: 108px; line-height: 1.0; color: #1d1d1f; }
+  #captions .w { text-shadow: none; padding: 0 .06em; }
+  #captions .now { color: #1d1d1f; background: linear-gradient(transparent 52%, #ffe45c 52%, #ffe45c 92%, transparent 92%); }
+  #captions .hl { color: #e23b3b; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="art" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs id="defs">
+      <filter id="blurSm" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+      <filter id="handShadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="18" dy="26" stdDeviation="14" flood-opacity=".25"/></filter>
+    </defs>
+    <g id="world"></g>
+    <g id="hand" filter="url(#handShadow)"></g>
+  </svg>
+  <div class="layer" id="captions"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
