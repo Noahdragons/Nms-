@@ -1,0 +1,11 @@
+{ "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 }, "lead": 0.1, "gap": 0.25, "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if you shrank to the size of an *ant?*", "pauseAfter": 0.2 },
+    { "id": "fall", "text": "Good news first. You could fall off a *skyscraper*... and just walk away." },
+    { "id": "why", "text": "Tiny things barely speed up when they fall. The air catches them." },
+    { "id": "water", "text": "Bad news. Water turns into *glue.* One drop could trap you like quicksand." },
+    { "id": "rain", "text": "And rain? Every raindrop is *heavier than you.* Like boulders falling from the sky." },
+    { "id": "food", "text": "Also, tiny bodies lose heat *fast.* So you'd need to eat... *constantly.*", "pauseAfter": 0.2 },
+    { "id": "real", "text": "Here's the real part. Back in nineteen twenty-six, a scientist wrote that a mouse could survive a drop down a deep *mine shaft*... and walk away." },
+    { "id": "end", "text": "So if you ever shrink... bring an umbrella. And snacks." },
+    { "id": "outro", "text": "Follow for more *what ifs!*" } ] }

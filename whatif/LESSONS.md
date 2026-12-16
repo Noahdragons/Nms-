@@ -140,3 +140,11 @@ A running log, updated after every video. Read it before making the next one.
 - Draw one sheet to true scale (Earth R = 55 px → GEO at 6.6 R, counterweight at 16 R) and say so in the title block. That's a credibility hook.
 - Blueprint paper: a radial blue gradient plus two SVG grid patterns (24 px and 120 px). Use the hand-lettered Architects Daughter font for notes, Share Tech Mono for dimensions, and yellow for key numbers.
 - Keep the title-block fields short: a long sheet title ran into the sheet-number cell.
+
+## Clay / stop-motion (`tiny`)
+- Three.js with matte MeshStandardMaterial (roughness 0.82), a procedural fingerprint `bumpMap` (concentric partial ellipses plus noise), warm hemisphere light and a soft-shadow key light.
+- Stop-motion feel: every motion uses `tq = floor(t*12)/12`, plus a per-frame "boil" (±1–2% scale and a tiny roll, seeded by the frame number). Captions and labels stay smooth.
+- All sets live in one scene, 100 units apart, and the camera hard-cuts between them. Hide every dynamic prop each frame by default: before that, the mouse and umbrella (still at the origin) showed up in the hook set.
+- Use `scene.background` per set rather than a backdrop mesh, or looking upward shows black.
+- Characters are built from primitives (capsule limbs, sphere head, googly eyes) and read as clay instantly.
+- Rendering is slower (~0.45 s/frame with shadows); a 36 s short takes about 9 min.
