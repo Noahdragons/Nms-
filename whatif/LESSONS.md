@@ -148,3 +148,14 @@ A running log, updated after every video. Read it before making the next one.
 - Use `scene.background` per set rather than a backdrop mesh, or looking upward shows black.
 - Characters are built from primitives (capsule limbs, sphere head, googly eyes) and read as clay instantly.
 - Rendering is slower (~0.45 s/frame with shadows); a 36 s short takes about 9 min.
+
+## Flagship blocky 3D (`jupiter`)
+- Hook frame: an over-the-shoulder shot of a recurring character (Dave, red hoodie) facing the giant object. Then a cut to the "normal" version (the small Moon), then a swap with a back-out scale pop, a white flash, camera shake and layered thump + swell + rumble + chime.
+- Keep the sightline clear. Tall procedural buildings hid Jupiter until buildings in front of the camera were capped low (an "old town" corridor). Check every camera for occluders in the first stills.
+- Real-scale sky objects: put the planet far away (2600 units) with radius = d·tan(angle/2) so on-screen size is true. A first-person blocky hand parented to the camera at a fixed distance, spread to the same angle, shows the size.
+- Procedural Jupiter: latitude band table plus fbm turbulence, a swirl around the Great Red Spot, and a ShaderMaterial with terminator and limb darkening. Desaturate the belts, or it reads as candy stripes.
+- Tsunami: one displaced plane covers sea and city. Below land, clamp the water to -3 when it's lower than the street, or chop pokes through the roads. Model the crest as a logistic plateau plus a Gaussian bump, with per-vertex foam colours (values >1 so the shadowed face still reads). The wave is lit from behind (Jupiter), so the face is dark: that reads as a wall of water, which is good.
+- Underwater beat: when the water height at the camera is above the camera, switch to tight blue fog, a DoubleSide water surface seen from below, and a blue vignette div. Reset that overlay every frame, or it tints later scenes.
+- Io's plumes: point-cloud umbrella fountains placed on the limb as seen from the camera (basis built from the view direction), so they silhouette against space. Large additive sprites looked like blurry blobs.
+- Orbit diagrams: in portrait the horizontal FOV is narrow (~25° at fov 50), so pull the camera far back for any full-orbit view.
+

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if Jupiter replaced the Moon?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  .tag { position: absolute; opacity: 0; font-weight: 900; font-size: 34px; padding: 8px 18px; border-radius: 12px;
+         background: rgba(8,12,34,.85); border: 2px solid rgba(255,255,255,.2); white-space: nowrap; transform: translate(0, -50%); }
+  .tag.big { font-size: 44px; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; font-weight: 900; }
+  #big40 { top: 240px; font-size: 230px; color: #ffd23f; }
+  #big40 small { display: block; font-size: 48px; color: #fff; margin-top: -18px; }
+  #under { top: 520px; font-size: 150px; color: #7cc4ff; letter-spacing: 2px; }
+  #lux .card { width: 900px; }
+  .meter { height: 34px; border-radius: 17px; background: rgba(255,255,255,.1); margin-top: 14px; overflow: hidden; }
+  .meter > div { height: 100%; border-radius: 17px; background: linear-gradient(90deg,#ffb347,#ffd23f); }
+  .mrow { display: flex; justify-content: space-between; font-weight: 800; font-size: 34px; margin-top: 18px; }
+  .mrow b { color: #ffd23f; font-variant-numeric: tabular-nums; }
+  #days { top: 300px; }
+  #days .card { width: auto; display: inline-block; text-align: center; padding: 16px 40px; }
+  #days .n { font-weight: 900; font-size: 110px; font-variant-numeric: tabular-nums; color: #ffd23f; line-height: 1.05; }
+  #days .s { font-weight: 800; font-size: 30px; color: #9aa3c7; }
+  #xmark { top: 380px; font-size: 330px; color: #ff5a4e; line-height: 1; }
+  #note { position: absolute; right: 30px; bottom: 30px; font-weight: 600; font-size: 22px; color: rgba(255,255,255,.55); opacity: 0; }
+  .conf { position: absolute; width: 22px; height: 12px; opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="uw" style="position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 50% 30%, rgba(40,140,200,.25), rgba(2,20,40,.75));"></div>
+  <div id="flash"></div>
+  <div id="confetti"></div>
+
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+
+  <div class="stamp shadow" id="big40">40×<small>wider than the Moon</small></div>
+  <div class="stamp shadow" id="under">UNDERWATER</div>
+  <div class="stamp shadow" id="xmark">✗</div>
+
+  <div class="layer card-wrap" id="lux" style="top:1440px"><div class="card" style="padding:20px 34px">
+    <div class="k">HOW BRIGHT IS MIDNIGHT?</div>
+    <div class="mrow"><span>Full Moon</span><b id="luxMoon">0.2 lux</b></div>
+    <div class="meter"><div id="barMoon" style="width:1%"></div></div>
+    <div class="mrow"><span>Full Jupiter</span><b id="luxJup">0 lux</b></div>
+    <div class="meter"><div id="barJup" style="width:0%"></div></div>
+    <div class="src">~1,600× the Moon’s area, and its clouds reflect ~4× more light → about 7,000× brighter. A cloudy day is ~1,000 lux.<br>Source: NASA planetary fact sheets (radius, albedo)</div>
+  </div></div>
+
+  <div class="layer card-wrap" id="cardTide"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="big">×25,000</div>
+    <div class="t">tidal pull. Same distance, but Jupiter has ~25,800× the Moon’s mass.</div>
+    <div class="src">Tidal force ∝ mass ÷ distance³. Source: NASA Jupiter &amp; Moon fact sheets</div>
+  </div></div>
+
+  <div class="layer card-wrap" id="cardIo"><div class="card" style="padding:24px 36px">
+    <div class="t" style="font-size:36px">Io is <span class="y">farther</span> from Jupiter than our Moon is from us, and it still has <span class="y">400+</span> active volcanoes.</div>
+    <div class="src">Io: ~421,700 km · Moon: 384,400 km. Source: NASA Solar System Exploration, “Io”</div>
+  </div></div>
+
+  <div class="layer" id="days"><div class="card">
+    <div class="s">ONE ORBIT AROUND JUPITER</div>
+    <div class="n" id="daysN">0.0</div>
+    <div class="s">days</div>
+  </div></div>
+
+  <div class="tag big" id="tagMoon">Moon</div>
+  <div class="tag big" id="tagJup"><span class="y">Jupiter</span></div>
+  <div class="tag big" id="tagIo">Io <span class="y">(real moon)</span></div>
+  <div class="tag" id="tagEarthOrb">our orbit · <span class="y">384,400 km</span></div>
+  <div class="tag" id="tagIoOrb">Io’s orbit · <span class="y">421,700 km</span></div>
+  <div class="tag big" id="tagEarth">Earth <span class="y">NEW!</span></div>
+  <div id="note">moon sizes not to scale</div>
+
+  <div class="layer" id="captions"></div>
+</div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 },
+  "lead": 0.1,
+  "gap": 0.22,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook",   "text": "What if we swapped the Moon... for *Jupiter?*", "pauseAfter": 0.25 },
+    { "id": "size",   "text": "It would look *forty times* wider. Hold out your hand and spread your fingers. Yep. *That* big." },
+    { "id": "night",  "text": "And at night, it would shine so bright that midnight looks like a *cloudy afternoon.*" },
+    { "id": "tides",  "text": "Pretty, right? Until the oceans notice. Jupiter would pull on them about *twenty-five thousand* times harder than the Moon does." },
+    { "id": "flood",  "text": "Coastal cities? *Underwater.*", "pauseAfter": 0.2 },
+    { "id": "io",     "text": "And it gets worse. Io, a real moon of Jupiter, orbits even farther out than this. That same squeeze makes it the most *volcanic* world in the solar system." },
+    { "id": "twist",  "text": "Oh, and Jupiter wouldn't orbit us. *We* would orbit *it*, once every day and a half." },
+    { "id": "end",    "text": "Congratulations. Earth is now *Jupiter's newest moon.*" },
+    { "id": "outro",  "text": "Follow for more *what ifs!*" }
+  ]
+}
