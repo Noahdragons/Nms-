@@ -1,0 +1,19 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 },
+  "lead": 0.1,
+  "gap": 0.25,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if Big Tony did the Olympics... on other *planets?*" },
+    { "id": "earth", "text": "Event one: the high jump. On Earth, Tony jumps half a meter. Respectable." },
+    { "id": "moon", "text": "On the Moon, gravity is about a sixth as strong. Same jump... *three meters!* Gold medal." },
+    { "id": "mars", "text": "On Mars, it's a bit over a third. *One point three meters.* Personal best." },
+    { "id": "jup", "text": "Then Jupiter. Two and a half times Earth's gravity. Tony now weighs *over six hundred pounds*, and jumps the height of a water bottle.", "pauseAfter": 0.3 },
+    { "id": "jup2", "text": "Also, Jupiter has no ground. Tony is sinking.", "pauseAfter": 0.3 },
+    { "id": "comet", "text": "Last stop: a comet. Gravity there is so weak, Tony's jump is *six times* faster than escape velocity.", "pauseAfter": 0.4 },
+    { "id": "comet2", "text": "Tony is not coming back.", "pauseAfter": 0.3 },
+    { "id": "real", "text": "And this part is real. In 2014, a lander called Philae touched down on that exact comet. It bounced at *slower than walking speed*... and still flew about *a kilometer* up, for almost two hours." },
+    { "id": "final", "text": "Final medal count. Tony: one gold. Current location: space." },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}

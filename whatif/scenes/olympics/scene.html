@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if Big Tony did the Olympics on other planets?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  #stage { background: #1c1236; }
+  .bubble { position: absolute; left: 150px; top: 470px; background: #fff; color: #1c1236; font-weight: 900; font-size: 54px; padding: 22px 34px; border-radius: 30px; opacity: 0; box-shadow: 0 8px 0 rgba(0,0,0,.3); }
+  .bubble:after { content: ""; position: absolute; right: 70px; bottom: -34px; border: 20px solid transparent; border-top: 30px solid #fff; }
+  svg#art { position: absolute; inset: 0; }
+  #stickers { position: absolute; left: 60px; top: 300px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .stk { transform-origin: 0 50%; font-weight: 900; font-size: 40px; padding: 10px 24px; border-radius: 12px; color: #1c1236; opacity: 0; letter-spacing: .5px; box-shadow: 0 6px 0 rgba(0,0,0,.35); }
+  .stamp { position: absolute; left: 50%; font-weight: 900; text-transform: uppercase; white-space: nowrap; opacity: 0;
+           border: 10px solid currentColor; border-radius: 22px; padding: 6px 30px; transform-origin: 50% 50%; }
+  #title { top: 170px; font-weight: 900; font-size: 68px; line-height: 1.05; padding: 0 60px; }
+  #title .w { color: #fff; } #title .p { color: #ff4f9a; } #title .o { color: #ffc53d; }
+  #tv { position: absolute; left: 290px; top: 330px; width: 500px; height: 330px; background: #0d0a1c; border: 14px solid #3a2f63; border-radius: 26px; opacity: 0; overflow: hidden; }
+  #tv .lab { position: absolute; left: 0; right: 0; top: 18px; text-align: center; font-weight: 900; font-size: 40px; color: #fff; }
+  #tvNoise { position: absolute; inset: 70px 20px 20px 20px; }
+  #score { top: 230px; opacity: 0; }
+  #score .box { display: inline-block; background: #fff; border-radius: 22px; padding: 18px 46px; box-shadow: 0 10px 0 rgba(0,0,0,.35); }
+  #score .big { font-weight: 900; font-size: 120px; color: #ff4f9a; line-height: 1; }
+  #score .sm { font-weight: 900; font-size: 34px; color: #1c1236; letter-spacing: 2px; }
+  #srcCard { top: 1460px; }
+  #srcCard .card { width: 940px; padding: 22px 30px; }
+  .tagw { position: absolute; opacity: 0; font-weight: 900; font-size: 46px; padding: 8px 20px; border-radius: 14px; background: #fff; color: #1c1236; white-space: nowrap; transform: translate(-50%, -100%); box-shadow: 0 6px 0 rgba(0,0,0,.3); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="art" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="world"></g><g id="fx"></g></svg>
+  <div class="layer" id="title"><span class="w">WHAT IF</span> <span class="p">BIG TONY</span><br><span class="w">DID THE OLYMPICS ON</span><br><span class="o">OTHER PLANETS?</span></div>
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+  <div id="stickers"></div>
+  <div class="tagw" id="hTag">0.5 m</div>
+  <div class="tagw" id="tagTony" style="font-size:36px">TONY</div>
+  <div class="tagw" id="tagBottle" style="font-size:36px">water bottle</div>
+  <div class="tagw" id="tagPhilae" style="font-size:34px">Philae (not to scale)</div>
+  <div class="layer" id="score"><div class="box"><div class="big" style="font-size:96px">GOLD × 1</div><div class="sm">LOCATION: SPACE</div></div></div>
+  <div class="stamp" id="stampGold" style="top:560px;font-size:140px;color:#ffc53d">GOLD!</div>
+  <div class="stamp" id="stampPB" style="top:560px;font-size:110px;color:#7cff9a">NEW PB!</div>
+  <div class="stamp" id="stampLb" style="top:560px;font-size:120px;color:#ff4f9a">633 LB</div>
+  <div class="stamp" id="stampSink" style="top:560px;font-size:120px;color:#3fd0ff">NO GROUND</div>
+  <div class="stamp" id="stampBye" style="top:1000px;font-size:96px;color:#ff4f9a">BYE TONY</div>
+  <div class="stamp" id="stampKm" style="top:560px;font-size:130px;color:#ffc53d;border:none">~1 km</div>
+  <div class="layer card-wrap" id="srcCard"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="src" style="font-size:24px">Surface gravity vs Earth: Moon 0.165, Mars 0.38, Jupiter 2.53 (cloud-top level): NASA planetary fact sheets. Same take-off speed → jump height ∝ 1/g. Comet 67P escape speed ≈ 0.5 m/s; Philae rebounded at ~0.38 m/s, rose ~1 km, landed again ~2 h later (ESA, Nov 2014).</div>
+  </div></div>
+  <div class="layer" id="captions"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

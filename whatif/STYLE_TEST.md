@@ -27,6 +27,7 @@ Eight videos, five art styles. Everything else stays the same in every video, so
 | 15 | Shrink to ant size | **Clay / stop-motion** | 36.4 s | `out/tiny/tiny.mp4` |
 | 16 | Jupiter replaces the Moon | **Blocky 3D flagship** (recurring character, layered SFX) | 40.3 s | `out/jupiter/jupiter.mp4` |
 | 17 | Big Tony vs dung beetle (tug of war) | **Flat motion + comedy format** | 45.0 s | `out/beetle/beetle.mp4` |
+| 18 | Big Tony's Olympics on other planets | **Flat motion + comedy format** (non-animal) | 55.1 s | `out/olympics/olympics.mp4` |
 
 ## How to post them so the comparison is fair
 1. **One a day, at the same time.** Pick the hour your audience is most active and keep it.

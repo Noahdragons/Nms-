@@ -166,3 +166,9 @@ A running log, updated after every video. Read it before making the next one.
 - For a scale gag (Tony vs a blue whale), shrink the character (scale 0.55) and zoom the camera out so the big object fits. At normal scale the whale looked only ~1.4× Tony.
 - Define every timing constant used by `window.SFX` at the top level. One defined inside `renderAt` threw a ReferenceError and the page never got ready (60 s timeout).
 
+## Comedy #3, non-animal (`olympics`)
+- The same comedy format works for physics. Each planet is a "round" with its own set 4000 px apart, the same high-jump kit, and a ruler. A live "x.x m" tag rides above Tony's head during the jump.
+- Physically honest motion: one take-off speed everywhere, and 1 m = 300 px, so the Moon jump really is 6× the Earth jump. Hang time is stretched only where the voice needs it.
+- Escalate by breaking the rules of the format: Jupiter has no ground, so Tony sinks behind a foreground cloud layer drawn after him. On the comet the jump never ends: the camera follows for ~2.6 s, then lets him go.
+- Stamps sit at top 560 px so they never cover the sticker stack (300–450 px). Hide final-scene props (the podium) until their scene, or they leak into earlier shots at the same coordinates.
+
