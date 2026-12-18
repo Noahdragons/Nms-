@@ -159,3 +159,10 @@ A running log, updated after every video. Read it before making the next one.
 - Io's plumes: point-cloud umbrella fountains placed on the limb as seen from the camera (basis built from the view direction), so they silhouette against space. Large additive sprites looked like blurry blobs.
 - Orbit diagrams: in portrait the horizontal FOV is narrow (~25° at fov 50), so pull the camera far back for any full-orbit view.
 
+## Comedy #2 in flat motion (`beetle`)
+- Reuses the shrimp format (corners, stickers, stamps, the real part, the final record) with Big Tony as the recurring loser. Separate sets (stadium, parking lot, whale field) sit thousands of units apart in one SVG world, and the camera hard-cuts between them.
+- The best gag beat is a silent one: a 0.7 s `pauseAfter` on "Tony asks what it eats," then an "IT'S POOP." stamp lands in the silence. Put punchlines in pauses, not over words.
+- A rope that tracks the hand: compute the hand's local position from the arm angle, then scale and rotate it by Tony's transform into world space. Do this every frame.
+- For a scale gag (Tony vs a blue whale), shrink the character (scale 0.55) and zoom the camera out so the big object fits. At normal scale the whale looked only ~1.4× Tony.
+- Define every timing constant used by `window.SFX` at the top level. One defined inside `renderAt` threw a ReferenceError and the page never got ready (60 s timeout).
+

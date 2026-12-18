@@ -1,0 +1,20 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 },
+  "lead": 0.1,
+  "gap": 0.25,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if Big Tony played tug of war... against a *dung beetle?*" },
+    { "id": "red", "text": "In the red corner... Big Tony. Two hundred fifty pounds. Once pulled a truck. Slowly." },
+    { "id": "blue", "text": "In the blue corner... a dung beetle. Lighter than a paperclip. Smells... complicated." },
+    { "id": "r1", "text": "Round one. Pull!", "pauseAfter": 0.3 },
+    { "id": "r1b", "text": "Tony pulls with everything he's got. The beetle... does not move." },
+    { "id": "r1c", "text": "Then the beetle pulls back.", "pauseAfter": 0.4 },
+    { "id": "down", "text": "Tony is now in the parking lot.", "pauseAfter": 0.3 },
+    { "id": "real", "text": "Here's the real part. Scientists tested these beetles, and the strongest one pulled *eleven hundred times* its own body weight. For Tony, that's like dragging a *blue whale.*" },
+    { "id": "diet", "text": "The secret? A really good diet. Tony asks what it eats.", "pauseAfter": 0.7 },
+    { "id": "diet2", "text": "Tony has decided he's fine being second." },
+    { "id": "final", "text": "Final record. Beetle, one and oh. Tony is sticking to protein shakes." },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}

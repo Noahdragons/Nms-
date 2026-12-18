@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if Big Tony played tug of war against a dung beetle?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  #stage { background: #1c1236; }
+  .bubble { position: absolute; left: 150px; top: 470px; background: #fff; color: #1c1236; font-weight: 900; font-size: 54px; padding: 22px 34px; border-radius: 30px; opacity: 0; box-shadow: 0 8px 0 rgba(0,0,0,.3); }
+  .bubble:after { content: ""; position: absolute; right: 70px; bottom: -34px; border: 20px solid transparent; border-top: 30px solid #fff; }
+  svg#art { position: absolute; inset: 0; }
+  #stickers { position: absolute; left: 60px; top: 300px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .stk { transform-origin: 0 50%; font-weight: 900; font-size: 40px; padding: 10px 24px; border-radius: 12px; color: #1c1236; opacity: 0; letter-spacing: .5px; box-shadow: 0 6px 0 rgba(0,0,0,.35); }
+  .stamp { position: absolute; left: 50%; font-weight: 900; text-transform: uppercase; white-space: nowrap; opacity: 0;
+           border: 10px solid currentColor; border-radius: 22px; padding: 6px 30px; transform-origin: 50% 50%; }
+  #title { top: 170px; font-weight: 900; font-size: 68px; line-height: 1.05; padding: 0 60px; }
+  #title .w { color: #fff; } #title .p { color: #ff4f9a; } #title .o { color: #ffc53d; }
+  #tv { position: absolute; left: 290px; top: 330px; width: 500px; height: 330px; background: #0d0a1c; border: 14px solid #3a2f63; border-radius: 26px; opacity: 0; overflow: hidden; }
+  #tv .lab { position: absolute; left: 0; right: 0; top: 18px; text-align: center; font-weight: 900; font-size: 40px; color: #fff; }
+  #tvNoise { position: absolute; inset: 70px 20px 20px 20px; }
+  #score { top: 230px; opacity: 0; }
+  #score .box { display: inline-block; background: #fff; border-radius: 22px; padding: 18px 46px; box-shadow: 0 10px 0 rgba(0,0,0,.35); }
+  #score .big { font-weight: 900; font-size: 120px; color: #ff4f9a; line-height: 1; }
+  #score .sm { font-weight: 900; font-size: 34px; color: #1c1236; letter-spacing: 2px; }
+  #srcCard { top: 1460px; }
+  #srcCard .card { width: 940px; padding: 22px 30px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="art" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="world"></g><g id="fx"></g></svg>
+  <div class="layer" id="title"><span class="w">WHAT IF</span> <span class="p">BIG TONY</span><br><span class="w">PLAYED TUG OF WAR VS A</span><br><span class="o">DUNG BEETLE?</span></div>
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+  <div id="stickers"></div>
+  <div class="bubble" id="ask">What do you eat?</div>
+  <div class="layer" id="score"><div class="box"><div class="big">BEETLE 1-0</div><div class="sm">BY PARKING LOT · ROUND 1</div></div></div>
+  <div class="stamp" id="stampPull" style="top:430px;font-size:170px;color:#ffc53d">PULL!</div>
+  <div class="stamp" id="stampYank" style="top:470px;font-size:150px;color:#ff4f9a">YOINK!</div>
+  <div class="stamp" id="stampLot" style="top:320px;font-size:100px;color:#3fd0ff">PARKING LOT</div>
+  <div class="stamp" id="stampPoop" style="top:440px;font-size:130px;color:#8a4f1c;background:#fff3dc">IT'S POOP.</div>
+  <div class="stamp" id="stampBig" style="top:560px;font-size:200px;color:#7cff9a;border:none">1,141×</div>
+  <div class="layer card-wrap" id="srcCard"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="src" style="font-size:24px">Strongest <i>Onthophagus taurus</i> dung beetle pulled 1,141× its body weight; poorly fed beetles were much weaker: Knell &amp; Simmons, Proc. R. Soc. B 2010 (Queen Mary Univ. of London). Tony: 113 kg × 1,141 ≈ 129 t. Blue whales: ~100–150 t.</div>
+  </div></div>
+  <div class="layer" id="captions"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
