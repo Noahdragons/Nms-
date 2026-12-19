@@ -1,0 +1,18 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 },
+  "lead": 0.1,
+  "gap": 0.22,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook",   "text": "What if Earth had rings like *Saturn?*", "pauseAfter": 0.2 },
+    { "id": "look",   "text": "Step outside, and a glowing bridge would stretch across the *entire sky.*" },
+    { "id": "where",  "text": "What you'd see depends on where you live. At the equator, the rings are just a *thin line* straight overhead. Farther north, they become a giant *arch.*" },
+    { "id": "night",  "text": "Nights would get brighter, with sunlight bouncing off trillions of chunks of ice and rock." },
+    { "id": "shadow", "text": "But in winter, the rings would cast a huge *shadow* over half the planet. Colder, darker winters." },
+    { "id": "thin",   "text": "And they'd be weirdly thin. Saturn's main rings are over *two hundred thousand* kilometers across, but in places only about *ten meters* thick." },
+    { "id": "twist",  "text": "Now the wild part. Some scientists think Earth really *did* have a ring, about *four hundred sixty-six million* years ago." },
+    { "id": "proof",  "text": "Their clue? Ancient impact craters from that time all sit near the old equator... right where a falling ring would drop them." },
+    { "id": "end",    "text": "So look up tonight. A ring might have been there... long before us." },
+    { "id": "outro",  "text": "Follow for more *what ifs!*" }
+  ]
+}

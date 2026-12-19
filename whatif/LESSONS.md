@@ -172,3 +172,12 @@ A running log, updated after every video. Read it before making the next one.
 - Escalate by breaking the rules of the format: Jupiter has no ground, so Tony sinks behind a foreground cloud layer drawn after him. On the comet the jump never ends: the camera follows for ~2.6 s, then lets him go.
 - Stamps sit at top 560 px so they never cover the sticker stack (300–450 px). Hide final-scene props (the podium) until their scene, or they leak into earlier shots at the same coordinates.
 
+
+## Fact "what if" in blocky 3D (`rings`)
+- Draw the ring in the sky shader, not as a mesh. The observer stands on a unit Earth (centre (0,-1,0), north = -z). Ray-plane intersection with the equatorial plane gives a radius, which looks up a band-density function (C/B/A rings, Cassini Division, Encke Gap). Use fwidth to fade fine detail near the horizon. One function and one sun vector (latitude, hour angle, declination) give correct arches, the Earth-shadow notch at night and the sun hidden behind the ring in winter.
+- At the equator the plane passes through the eye, so the ring is a line (a Gaussian in dot(dir, axis)). Every plane through the camera projects to a straight line, so the "thin line overhead" reads cleanly.
+- Ring gain must stay below ~0.85. At 1.1+ ACES and bloom flatten the whole band into a white smear and the Cassini gap disappears.
+- Check the geometry numerically before picking shots: a tiny node script found the hour angles where the winter sun sits behind the B ring (not the Cassini gap) and where the night shadow lands in frame.
+- Stars are Points, so they draw over the sky. Dim each star's vertex colour by the ring density along its direction, recomputed only when latitude or ring amount changes.
+- Space shots in portrait need distance ~110–135 for a ring that's 2.3× the planet's radius (horizontal FOV is only ~23° at fov 40). The first pass at distance 60 showed just the planet.
+- Time travel without a new model: two Earth textures mixed in the shader during a fast backwards spin, a year counter, then an asteroid that breaks into debris points that spread into the ring mesh.
