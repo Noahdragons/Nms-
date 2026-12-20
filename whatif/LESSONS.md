@@ -181,3 +181,10 @@ A running log, updated after every video. Read it before making the next one.
 - Stars are Points, so they draw over the sky. Dim each star's vertex colour by the ring density along its direction, recomputed only when latitude or ring amount changes.
 - Space shots in portrait need distance ~110–135 for a ring that's 2.3× the planet's radius (horizontal FOV is only ~23° at fov 40). The first pass at distance 60 showed just the planet.
 - Time travel without a new model: two Earth textures mixed in the shader during a fast backwards spin, a year counter, then an asteroid that breaks into debris points that spread into the ring mesh.
+
+## Comedy #4 in flat motion (`hummingbird`)
+- A "what if you had X's body" premise fits the comedy format: each fact becomes a household gag (heart bursting out of his shirt, curtains flapping from panting, a racing wall clock with a snack every quarter turn, frost and icicles in bed for torpor, a shivering timer).
+- Counters sell big numbers: 270 burgers drop into 9 stacks while a "BURGERS TODAY" meter counts with them, then the camera zooms out. A BPM meter ramps from 70 to 1,200. Put meters top-right so they never collide with the sticker stack top-left.
+- Above ~400 bpm a sine pulse aliases at 30 fps, so switch to a per-frame random scale jitter.
+- Props that must sit in front of Tony (couch front, bed blanket, the feeder flower at his mouth) are separate groups appended after him in the SVG. A "drinking" pose needs a visible tube into the mouth. A feeder behind the head didn't read.
+- When numbers vary between sources (human-equivalent calories range ~120k–200k), say "around" in the voice-over and name the sources and the spread on the card.

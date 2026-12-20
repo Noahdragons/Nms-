@@ -1,0 +1,21 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 },
+  "lead": 0.1,
+  "gap": 0.25,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if Big Tony had the metabolism of a *hummingbird?*" },
+    { "id": "setup", "text": "Hummingbirds burn energy so fast that, scaled up to a human, it's like needing about *a hundred fifty thousand* calories a day." },
+    { "id": "burgers", "text": "That's around *two hundred seventy* burgers. Every. Single. Day.", "pauseAfter": 0.4 },
+    { "id": "heart", "text": "His heart used to beat seventy times a minute. Now? Up to *twelve hundred.*", "pauseAfter": 0.3 },
+    { "id": "breath", "text": "He takes about two hundred fifty breaths a minute... just sitting on the couch." },
+    { "id": "snack", "text": "And no skipping meals. Hummingbirds refuel about every *fifteen to twenty minutes.*" },
+    { "id": "feeder", "text": "Tony has started drinking from the bird feeder.", "pauseAfter": 0.5 },
+    { "id": "night", "text": "Then night comes. Tony doesn't sleep. He goes into *torpor.*", "pauseAfter": 0.3 },
+    { "id": "torpor", "text": "His body cools way down, his heart drops to about *forty* beats a minute, and his energy use falls by up to *ninety-five percent.*" },
+    { "id": "morning", "text": "Warming back up can take *thirty minutes* of shivering.", "pauseAfter": 0.3 },
+    { "id": "hungry", "text": "And then... he's starving again.", "pauseAfter": 0.4 },
+    { "id": "final", "text": "Final verdict. Tony's new full-time job: eating." },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}
