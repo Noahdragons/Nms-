@@ -1,0 +1,22 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 },
+  "lead": 0.1,
+  "gap": 0.22,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if the Sun *vanished* right now?", "pauseAfter": 0.25 },
+    { "id": "nothing", "text": "For the next eight minutes... *nothing* happens." },
+    { "id": "light", "text": "Sunlight takes about *eight minutes and twenty seconds* to reach us, so we'd still be bathing in light that left before the Sun was gone." },
+    { "id": "gravity", "text": "Even gravity is late. Earth keeps circling an empty spot... until the change arrives." },
+    { "id": "dark", "text": "Then, all at once...", "pauseAfter": 0.35 },
+    { "id": "dark2", "text": "*darkness.*", "pauseAfter": 0.4 },
+    { "id": "moon", "text": "The Moon goes dark too. It only shines by reflecting sunlight." },
+    { "id": "fly", "text": "And Earth flies off in a straight line, at about *thirty kilometers per second.*" },
+    { "id": "week", "text": "Within a week, the average temperature drops below *zero* Fahrenheit." },
+    { "id": "plants", "text": "Most plants die within weeks. But big trees could hang on for *decades.*" },
+    { "id": "year", "text": "After a year, it's around *minus one hundred.* The oceans freeze over on top..." },
+    { "id": "deep", "text": "but that ice acts like a blanket. Near underwater volcanoes, the deep water could stay liquid for a very long time." },
+    { "id": "end", "text": "So next time you step into the sunshine, remember: that light is already *eight minutes old.*" },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}

@@ -188,3 +188,12 @@ A running log, updated after every video. Read it before making the next one.
 - Above ~400 bpm a sine pulse aliases at 30 fps, so switch to a per-frame random scale jitter.
 - Props that must sit in front of Tony (couch front, bed blanket, the feeder flower at his mouth) are separate groups appended after him in the SVG. A "drinking" pose needs a visible tube into the mouth. A feeder behind the head didn't read.
 - When numbers vary between sources (human-equivalent calories range ~120k–200k), say "around" in the voice-over and name the sources and the spread on the card.
+
+## Flagship fact in blocky 3D (`sunout`)
+- A live counter carries a "delay" story: an 8:20 clock (story time mapped onto ~17 s of video) runs from the vanishing to the blackout, so the "nothing happens" stretch still feels tense.
+- Show an invisible process with a top-down diagram: an additive plane shader with sunlight glow outside a growing dark radius, a bright edge ring for the last sunlight, and a dashed cyan ring for the gravity change. Earth stays lit until the front reaches it, then leaves on the tangent.
+- Portrait diagram framing: the camera tilts from +z, so screen-up is -z. Start Earth's orbit near angle -π/2 so it sits in the upper half, clear of the captions (~64% down).
+- Put the sun in the same compass direction as a three-quarter camera behind the character. A camera straight behind a lounge chair only showed the backrest. A camera ~7 m away and 2 m up, with the sun at ~21° elevation, frames both Dave and the sun.
+- A body tilted back by -1.05 rad needs its legs at about -0.5 rad (not +1.05) to lie along the chair. Positive values hang the legs straight down through it.
+- Moon glow sprites easily read as "the sun is still there" in night shots. Keep the glow small (4× the disc) and away from where the sun was.
+- Underwater cutaways need fog (FogExp2) plus a mostly transparent water box with depthWrite off. An opaque water box hid the vent completely.

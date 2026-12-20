@@ -30,6 +30,7 @@ Eight videos, five art styles. Everything else stays the same in every video, so
 | 18 | Big Tony's Olympics on other planets | **Flat motion + comedy format** (non-animal) | 55.1 s | `out/olympics/olympics.mp4` |
 | 19 | What if Earth had rings like Saturn? | **Blocky 3D** (fact "what if") | 51.9 s | `out/rings/rings.mp4` |
 | 20 | What if Big Tony had the metabolism of a hummingbird? | **Flat motion + comedy format** | 51.0 s | `out/hummingbird/hummingbird.mp4` |
+| 21 | What if the Sun vanished? | **Blocky 3D flagship** (space diagram + city + park + ocean cutaway) | 53.4 s | `out/sunout/sunout.mp4` |
 
 ## How to post them so the comparison is fair
 1. **One a day, at the same time.** Pick the hour your audience is most active and keep it.

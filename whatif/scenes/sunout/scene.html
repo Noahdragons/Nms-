@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if the Sun vanished?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  .tag { position: absolute; opacity: 0; font-weight: 900; font-size: 34px; padding: 8px 18px; border-radius: 12px;
+         background: rgba(8,12,34,.85); border: 2px solid rgba(255,255,255,.2); white-space: nowrap; transform: translate(0, -50%); }
+  .tag.big { font-size: 42px; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; font-weight: 900; }
+  #timer { position: absolute; right: 40px; top: 290px; opacity: 0; text-align: center; background: rgba(8,12,34,.88); border: 2px solid rgba(255,255,255,.18);
+           border-radius: 22px; padding: 12px 30px; transform-origin: 100% 0; }
+  #timer .n { font-weight: 900; font-size: 92px; line-height: 1.02; color: #ffd23f; font-variant-numeric: tabular-nums; }
+  #timer .s { font-weight: 800; font-size: 22px; color: #9aa3c7; letter-spacing: 2px; }
+  #thermo { position: absolute; left: 40px; top: 290px; opacity: 0; background: rgba(8,12,34,.88); border: 2px solid rgba(255,255,255,.18); border-radius: 22px;
+            padding: 16px 28px; display: flex; gap: 22px; align-items: center; transform-origin: 0 0; }
+  #thermo .tube { width: 34px; height: 210px; border-radius: 17px; background: rgba(255,255,255,.12); position: relative; overflow: hidden; }
+  #thermo .fill { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(0deg,#7cc4ff,#c9ecff); border-radius: 17px; }
+  #thermo .n { font-weight: 900; font-size: 88px; color: #7cc4ff; font-variant-numeric: tabular-nums; line-height: 1; }
+  #thermo .s { font-weight: 800; font-size: 24px; color: #9aa3c7; letter-spacing: 2px; margin-top: 8px; }
+  #dark { top: 560px; font-size: 150px; color: #fff; letter-spacing: 6px; }
+  #old { top: 520px; font-size: 120px; color: #ffd23f; line-height: 1; }
+  #old small { display: block; font-size: 44px; color: #fff; margin-top: 10px; }
+  .src-wrap { top: 1470px; }
+  .src-wrap .card { width: 960px; padding: 20px 30px; }
+  .src-wrap .src { font-size: 24px; margin-top: 8px; }
+  #note { position: absolute; right: 30px; bottom: 30px; font-weight: 600; font-size: 22px; color: rgba(255,255,255,.55); opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="flash"></div>
+
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+  <div id="timer"><div class="s">SINCE THE SUN VANISHED</div><div class="n" id="timerN">0:00</div><div class="s" id="timerS">LIGHT STILL ON ITS WAY</div></div>
+  <div id="thermo"><div class="tube"><div class="fill" id="thermoFill"></div></div><div><div class="n" id="thermoN">59°F</div><div class="s" id="thermoS">AVERAGE SURFACE</div></div></div>
+  <div class="stamp shadow" id="dark">DARKNESS</div>
+  <div class="stamp shadow" id="old">8 MIN 20 S<small>that’s how old this sunlight is</small></div>
+
+  <div class="tag big" id="tagSun">the Sun <span class="red">(gone)</span></div>
+  <div class="tag" id="tagFront">last sunlight + gravity change → <span class="y">speed of light</span></div>
+  <div class="tag big" id="tagEarth">Earth: <span class="y">still sunny</span></div>
+  <div class="tag big" id="tagSpot">empty spot</div>
+  <div class="tag big" id="tagSpeed"><span class="y">~30 km/s</span></div>
+  <div class="tag big" id="tagTree">big tree: <span class="y">decades</span></div>
+  <div class="tag big" id="tagIce">ice lid</div>
+  <div class="tag big" id="tagWater"><span class="blue">liquid water</span></div>
+  <div class="tag big" id="tagVent">underwater <span class="y">volcano</span></div>
+  <div class="tag" id="tagSunNow">this light left <span class="y">8 min 20 s</span> ago</div>
+  <div id="note">diagram not to scale</div>
+
+  <div class="layer card-wrap src-wrap" id="srcLight"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="src">Sunlight crosses ~150 million km in ~8 min 20 s (NASA). Changes in gravity also travel at light speed: in 2017, gravitational waves and light from the same neutron-star collision arrived ~2 s apart after 130 million years (LIGO/Virgo).</div>
+  </div></div>
+  <div class="layer card-wrap src-wrap" id="srcFly"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="src">Earth orbits the Sun at ~30 km/s (NASA). With nothing to curve its path, it would coast off in a straight line.</div>
+  </div></div>
+  <div class="layer card-wrap src-wrap" id="srcCold"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="src">Average surface below 0°F in a week, about −100°F in a year; most plants die in weeks, big trees could last decades (Popular Science; Caltech). Deep water near underwater volcanoes could stay liquid a long time (Live Science).</div>
+  </div></div>
+
+  <div class="layer" id="captions"></div>
+</div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
