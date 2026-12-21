@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if you folded paper 42 times?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  .tag { position: absolute; opacity: 0; font-weight: 900; font-size: 40px; padding: 8px 18px; border-radius: 12px;
+         background: rgba(8,12,34,.85); border: 2px solid rgba(255,255,255,.2); white-space: nowrap; transform: translate(0, -50%); }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; font-weight: 900; }
+  #meter { position: absolute; right: 36px; top: 280px; opacity: 0; text-align: right; background: rgba(8,12,34,.88); border: 2px solid rgba(255,255,255,.18);
+           border-radius: 22px; padding: 12px 28px; transform-origin: 100% 0; min-width: 330px; }
+  #meter .k { font-weight: 800; font-size: 22px; color: #9aa3c7; letter-spacing: 2px; }
+  #meter .n { font-weight: 900; font-size: 96px; line-height: 1; color: #ffd23f; font-variant-numeric: tabular-nums; }
+  #meter .h { font-weight: 900; font-size: 50px; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; }
+  #pop { top: 600px; font-size: 140px; color: #fff; -webkit-text-stroke: 6px #1b1f3a; paint-order: stroke fill; }
+  #bonk { top: 560px; font-size: 170px; color: #ff4f5e; -webkit-text-stroke: 8px #fff; paint-order: stroke fill; }
+  #problem { top: 540px; font-size: 92px; color: #ffd23f; line-height: 1.05; }
+  #twelve { top: 330px; font-size: 230px; color: #ffd23f; line-height: 1; }
+  #twelve small { display: block; font-size: 48px; color: #fff; }
+  #nope { top: 560px; font-size: 130px; color: #ff4f5e; line-height: 1; -webkit-text-stroke: 6px #1b1f3a; paint-order: stroke fill; }
+  #nope small { display: block; font-size: 52px; color: #fff; }
+  .src-wrap { top: 1470px; }
+  .src-wrap .card { width: 960px; padding: 20px 30px; }
+  .src-wrap .src { font-size: 25px; margin-top: 8px; }
+  #note { position: absolute; right: 30px; bottom: 30px; font-weight: 600; font-size: 22px; color: rgba(255,255,255,.6); opacity: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="flash"></div>
+
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+  <div id="meter"><div class="k">FOLDS</div><div class="n" id="meterN">0</div><div class="k">THICKNESS</div><div class="h" id="meterH">0.1 mm</div></div>
+  <div class="stamp shadow" id="pop">FOLD!</div>
+  <div class="stamp" id="bonk">BONK!</div>
+  <div class="stamp shadow" id="problem">ONE TINY<br>PROBLEM…</div>
+  <div class="stamp shadow" id="twelve">12<small>folds · world record</small></div>
+  <div class="stamp shadow" id="nope">FOLD #8:<small>nope.</small></div>
+
+  <div class="tag" id="tagPaper">1 sheet ≈ <span class="y">0.1 mm</span></div>
+  <div class="tag" id="tagBook">notebook</div>
+  <div class="tag" id="tagDave">Dave: <span class="y">1.8 m</span></div>
+  <div class="tag" id="tagStack">paper</div>
+  <div class="tag" id="tagBldg">30 floors ≈ <span class="y">100 m</span></div>
+  <div class="tag" id="tagTower">tallest skyscraper: <span class="y">828 m</span></div>
+  <div class="tag" id="tagSpace">space starts ≈ <span class="y">100 km</span></div>
+  <div class="tag" id="tagISS">space station ≈ <span class="y">400 km</span></div>
+  <div class="tag" id="tagMoon">the Moon: <span class="y">384,400 km</span></div>
+  <div class="tag" id="tagStrip"><span class="y">~107,000 light-years</span> of paper</div>
+  <div class="tag" id="tagRoll">paper: <span class="y">over 1 km</span> long</div>
+  <div id="note">not to scale</div>
+
+  <div class="layer card-wrap src-wrap" id="srcA"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="src">0.1 mm × 2ⁿ: 15 folds ≈ 3.3 m · 20 ≈ 105 m · 23 ≈ 839 m (tallest skyscraper 828 m) · 30 ≈ 107 km (space ≈ 100 km) · 32 ≈ 429 km (ISS ≈ 400–420 km, NASA) · 42 ≈ 440,000 km (Moon averages 384,400 km, NASA).</div>
+  </div></div>
+  <div class="layer card-wrap src-wrap" id="srcB"><div class="card">
+    <div class="k">THE CATCH</div>
+    <div class="src">Folding one way, each fold uses up more paper. Minimum strip length L = πt/6 · (2ⁿ+4)(2ⁿ−1) (Britney Gallivan, 2002). For n = 42, t = 0.1 mm: ~1×10²¹ m ≈ 107,000 light-years. The Milky Way is roughly 100,000 light-years across.</div>
+  </div></div>
+  <div class="layer card-wrap src-wrap" id="srcC"><div class="card">
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="src">Most times to fold a single piece of paper in half: 12, by a high school student in Pomona, California, on 27 Jan 2002, using paper ~4,000 ft (1.2 km) long (Guinness World Records).</div>
+  </div></div>
+
+  <div class="layer" id="captions"></div>
+</div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

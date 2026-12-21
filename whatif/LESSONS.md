@@ -197,3 +197,12 @@ A running log, updated after every video. Read it before making the next one.
 - A body tilted back by -1.05 rad needs its legs at about -0.5 rad (not +1.05) to lie along the chair. Positive values hang the legs straight down through it.
 - Moon glow sprites easily read as "the sun is still there" in night shots. Keep the glow small (4× the disc) and away from where the sun was.
 - Underwater cutaways need fog (FogExp2) plus a mostly transparent water box with depthWrite off. An opaque water box hid the vent completely.
+
+## Silly blocky 3D (`fold`)
+- Escalating-scale gags need separate scenes per scale: millimetres (macro), metres (city), kilometres (space), plus the galaxy. Each gets its own near/far. One scene in metres can't render a 0.1 mm sheet and the Moon.
+- A fold schedule (a list of tick times → fold count) drives the meter, the column height (eased in log space between ticks) and a rising blip pitch per fold, all at once.
+- Cartoon faces on blocky heads: white eye boxes plus small pupils, brows and a mouth box, set by a `face(P, mode)` helper (neutral, shocked, smug, straining, dizzy). Keep eye whites at ~0xe2e2e2 or bloom makes them glow.
+- Position HTML tags only after the camera is set for the frame. Tags placed earlier used the previous frame's camera, so in stills they landed off screen. Queue them and flush after `cam.lookAt`.
+- In portrait the horizontal FOV is ~0.56× the vertical one, so a long object (the galaxy strip) must run along the screen's vertical axis.
+- Two objects side by side in depth (the column and the skyscraper) overlap unless the camera looks perpendicular to the line between them.
+- Drop a world-space tag when a HUD meter already shows the same number. They collided top-right.

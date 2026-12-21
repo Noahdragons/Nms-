@@ -1,0 +1,21 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 },
+  "lead": 0.1,
+  "gap": 0.2,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if you folded a piece of paper *forty-two times?*", "pauseAfter": 0.2 },
+    { "id": "base", "text": "Paper is about a tenth of a millimeter thick. Every fold *doubles* it." },
+    { "id": "f7", "text": "Seven folds? As thick as a *notebook.*" },
+    { "id": "f15", "text": "Fifteen folds? *Taller than you.*" },
+    { "id": "f20", "text": "Twenty? Taller than a *thirty-story building.*" },
+    { "id": "f23", "text": "Twenty-three folds beats the *tallest skyscraper on Earth.*" },
+    { "id": "f30", "text": "At thirty, it pokes into *space.* At thirty-two, it passes the *space station.*" },
+    { "id": "f42", "text": "And at forty-two folds... it reaches *the Moon.*", "pauseAfter": 0.3 },
+    { "id": "catch", "text": "One tiny problem.", "pauseAfter": 0.25 },
+    { "id": "strip", "text": "To fold it that many times, your strip of paper would have to be about as long as the *Milky Way* is wide." },
+    { "id": "record", "text": "The real record is *twelve* folds, set by a high school student in 2002, using paper over a kilometer long." },
+    { "id": "end", "text": "So go ahead. Try for *eight.*", "pauseAfter": 0.3 },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}
