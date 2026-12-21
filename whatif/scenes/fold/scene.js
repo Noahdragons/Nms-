@@ -441,7 +441,7 @@ window.renderAt = (t) => {
     const len = 107 * sk;
     gStrip.scale.set(1.4, 0.25, Math.max(0.01, len)); gStrip.position.set(0, 0.4, 53.5 - len / 2); gStrip.visible = sk > 0.001;
     youDot.position.set(0, 0.4, 53.5);
-    placeTag($('tagStrip'), new THREE.Vector3(0, 0.4, 53.5 - len * 0.5), smooth(T.milky - 0.2, T.milky + 0.1, t), gcam, 40, 0);
+    placeTag($('tagStrip'), new THREE.Vector3(0, 0.4, 53.5 - len * 0.5), smooth(T.milky - 0.2, T.milky + 0.1, t), gcam, -480, 0);
   } else if (isSpace) {
     // ===================== SPACE =====================
     rp.scene = space; rp.camera = scam; renderer.toneMappingExposure = 1.0; bloom.strength = 0.5;
@@ -490,7 +490,7 @@ window.renderAt = (t) => {
       const k = ease(sub(t, T.f42, T.catch));
       scam.position.set(lerp(330000, 260000, k), DM * 0.48, lerp(560000, 520000, k)); scam.lookAt(0, DM * 0.56, 0);
       const [sx, sy] = shake(t, 5000 * j); scam.position.x += sx; scam.position.y += sy;
-      placeTag($('tagMoon'), moon.position, smooth(T.moon - 0.4, T.moon - 0.1, t), scam, 50, 60);
+      placeTag($('tagMoon'), moon.position, smooth(T.moon - 0.4, T.moon - 0.1, t), scam, -440, 40);
       $('note').style.opacity = 1;
       near = 100;
     }
@@ -560,7 +560,7 @@ window.renderAt = (t) => {
       const k = ease(sub(t, T.f23, T.f30));
       pos.set(lerp(1100, 1250, k), lerp(30, 60, k), lerp(-850, -980, k)); look.set(-130, lerp(380, 430, k), -150); fov = 52; sh = 1200;
       city.fog.near = 1500; city.fog.far = 9000;
-      placeTag($('tagTower'), new THREE.Vector3(TOWER.x, 620, TOWER.z), smooth(T.tallest - 0.3, T.tallest, t), cam, -200, 150);
+      placeTag($('tagTower'), new THREE.Vector3(TOWER.x, 620, TOWER.z), smooth(T.tallest - 0.3, T.tallest, t), cam, -470, 150);
             $('tagStack').innerHTML = `paper: <span class="y">${fmt(hNow)}</span>`;
     } else if (t < T.strip) {
       // THE CATCH: Dave, eyebrow up
