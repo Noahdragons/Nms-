@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if a T. rex chased you?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  #stage { background: #9fd3e8; }
+  svg#paper { position: absolute; inset: 0; }
+  #grain { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .5; }
+  .pill > span { background: #f6efdc; color: #23201b; border: none; box-shadow: 5px 8px 12px rgba(0,0,0,.35); }
+  .pill .y { color: #d9452b; }
+  .card { background: #f6efdc; color: #23201b; border: none; box-shadow: 7px 10px 16px rgba(0,0,0,.38); }
+  .card .k { color: #8f7f5e; }
+  .card .src { color: #6e654f; }
+  .tape { position: absolute; width: 150px; height: 44px; background: rgba(255,236,170,.78); top: -20px; left: 50%; margin-left: -75px; transform: rotate(-4deg); }
+  .src-wrap { top: 1480px; }
+  .src-wrap .card { width: 940px; padding: 22px 30px; position: relative; }
+  .src-wrap .src { font-size: 25px; margin-top: 6px; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; font-weight: 900; }
+  .cut { display: inline-block; background: #f6efdc; color: #d9452b; padding: 6px 36px 14px; box-shadow: 8px 12px 0 rgba(0,0,0,.3); }
+  #roar { top: 300px; font-size: 190px; }
+  #roar .cut { color: #23201b; background: #ffd23f; }
+  #crack { top: 330px; font-size: 170px; }
+  #still { top: 300px; font-size: 96px; }
+  #still .cut { color: #23201b; }
+  #nope { top: 300px; font-size: 170px; }
+  #sharp { top: 300px; font-size: 120px; line-height: 1; }
+  #sharp small { display: block; font-size: 42px; color: #23201b; margin-top: 4px; }
+  #never { top: 300px; font-size: 130px; }
+  #sticker { position: absolute; left: 50px; top: 300px; opacity: 0; font-weight: 900; font-size: 48px; background: #ffd23f; color: #23201b; padding: 12px 26px; box-shadow: 6px 9px 0 rgba(0,0,0,.3); transform-origin: 0 0; }
+  #speedo { position: absolute; right: 40px; top: 280px; opacity: 0; width: 330px; background: #f6efdc; box-shadow: 7px 10px 16px rgba(0,0,0,.38); padding: 16px 0 14px; text-align: center; transform: rotate(2deg); }
+  #speedo svg { display: block; margin: 0 auto; }
+  #speedo .n { font-weight: 900; font-size: 64px; color: #d9452b; line-height: 1; font-variant-numeric: tabular-nums; }
+  #speedo .k { font-weight: 800; font-size: 22px; color: #8f7f5e; letter-spacing: 2px; }
+  #bite { position: absolute; left: 70px; right: 70px; top: 290px; opacity: 0; background: #f6efdc; box-shadow: 7px 10px 16px rgba(0,0,0,.38); padding: 18px 28px 22px; transform: rotate(-1deg); }
+  #bite .k { font-weight: 800; font-size: 24px; color: #8f7f5e; letter-spacing: 2px; }
+  #bite .bar { height: 46px; background: #e6dcc2; margin-top: 10px; position: relative; }
+  #bite .fill { position: absolute; left: 0; top: 0; bottom: 0; background: #d9452b; }
+  #bite .n { font-weight: 900; font-size: 58px; color: #23201b; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .lab { position: absolute; opacity: 0; font-weight: 900; font-size: 40px; padding: 8px 18px; background: #f6efdc; color: #23201b; box-shadow: 5px 8px 12px rgba(0,0,0,.38); white-space: nowrap; transform: translate(-50%, -50%) rotate(-3deg); }
+  .lab .r { color: #d9452b; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="paper" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="sh" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+        <feDropShadow dx="7" dy="10" stdDeviation="6" flood-color="#000" flood-opacity="0.35"/>
+      </filter>
+      <filter id="blur"><feGaussianBlur stdDeviation="9"/></filter>
+      <clipPath id="xclip"><rect x="70" y="260" width="940" height="1150"/></clipPath>
+    </defs>
+    <g id="root"></g>
+  </svg>
+  <canvas id="grain" width="540" height="960"></canvas>
+
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+  <div class="stamp" id="roar"><span class="cut" style="transform:rotate(-6deg)">ROAR!</span></div>
+  <div class="stamp" id="crack"><span class="cut" style="transform:rotate(5deg)">CRACK!</span></div>
+  <div class="stamp" id="still"><span class="cut" style="transform:rotate(-3deg)">STAND STILL?</span></div>
+  <div class="stamp" id="nope"><span class="cut" style="transform:rotate(4deg)">NOPE.</span></div>
+  <div class="stamp" id="sharp"><span class="cut" style="transform:rotate(-3deg)">UP TO 13×<small>sharper vision than yours</small></span></div>
+  <div class="stamp" id="never"><span class="cut" style="transform:rotate(-4deg)">NEVER STOP.</span></div>
+  <div id="sticker"></div>
+  <div id="speedo">
+    <svg width="260" height="150" viewBox="-130 -130 260 150">
+      <path d="M-110 0 A110 110 0 0 1 110 0" fill="none" stroke="#e6dcc2" stroke-width="26"/>
+      <path id="speedArc" d="M-110 0 A110 110 0 0 1 110 0" fill="none" stroke="#d9452b" stroke-width="26" stroke-dasharray="0 400"/>
+      <g id="needle"><rect x="-5" y="-100" width="10" height="100" fill="#23201b"/><circle r="14" fill="#23201b"/></g>
+    </svg>
+    <div class="n" id="speedN">0 mph</div><div class="k">T. REX TOP SPEED</div>
+  </div>
+  <div id="bite"><div class="k">BITE FORCE</div><div class="n" id="biteN">0 N</div><div class="bar"><div class="fill" id="biteFill"></div></div></div>
+
+  <div class="lab" id="labModel">computer model · <span class="r">2017</span></div>
+  <div class="lab" id="labBoth">both eyes see <span class="r">here</span></div>
+  <div class="lab" id="labHawk">like a <span class="r">hawk</span></div>
+  <div class="lab" id="labYou">your eyes</div>
+  <div class="lab" id="labRex">T. rex eyes</div>
+  <div class="lab" id="labGator">1 alligator</div>
+
+  <div class="layer card-wrap src-wrap" id="srcRun"><div class="card" style="transform:rotate(-1deg)"><div class="tape"></div>
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="src">A 2017 computer model (Sellers et al., PeerJ; University of Manchester) found that running would put enough stress on an adult T. rex's leg bones to break them. That limits it to walking speeds of about 5 m/s, roughly 11 mph (18 km/h).</div>
+  </div></div>
+  <div class="layer card-wrap src-wrap" id="srcEyes"><div class="card" style="transform:rotate(1deg)"><div class="tape"></div>
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="src">Forward-facing eyes with a ~55° binocular field, comparable to modern birds of prey. Visual acuity possibly up to 13× a human's, as a best-case estimate (K. Stevens, Journal of Vertebrate Paleontology, 2006).</div>
+  </div></div>
+  <div class="layer card-wrap src-wrap" id="srcBite"><div class="card" style="transform:rotate(-1deg)"><div class="tape"></div>
+    <div class="k">EVERY NUMBER GETS A SOURCE</div>
+    <div class="src">Adult T. rex: about 35,000–57,000 N at the back teeth, around 10× a modern alligator's bite. Likely the most powerful bite of any land animal (Bates &amp; Falkingham, Biology Letters, 2012).</div>
+  </div></div>
+
+  <div class="layer" id="captions"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

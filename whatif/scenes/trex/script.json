@@ -1,0 +1,20 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 },
+  "lead": 0.1,
+  "gap": 0.2,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if a *T. rex* chased you?", "pauseAfter": 0.25 },
+    { "id": "good", "text": "Good news first. Scientists modeled its skeleton, and if it tried to truly run... its *legs would break.*" },
+    { "id": "speed", "text": "Its top speed was probably a fast walk. Around *eleven miles an hour.*" },
+    { "id": "jog", "text": "That's a decent *jog.*", "pauseAfter": 0.2 },
+    { "id": "bad", "text": "Bad news. The old trick of standing *perfectly still?*", "pauseAfter": 0.2 },
+    { "id": "nope", "text": "*Doesn't work.*" },
+    { "id": "eyes", "text": "Its eyes faced forward like a hawk's, and its vision may have been up to *thirteen times sharper* than yours." },
+    { "id": "bite", "text": "And its bite? Up to *fifty-seven thousand newtons.* That's around *ten alligators* chomping at once." },
+    { "id": "best", "text": "Probably the strongest bite of *any land animal, ever.*" },
+    { "id": "end", "text": "So if one shows up... don't freeze. *Jog.*", "pauseAfter": 0.25 },
+    { "id": "end2", "text": "And *never stop.*" },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}

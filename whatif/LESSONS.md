@@ -206,3 +206,11 @@ A running log, updated after every video. Read it before making the next one.
 - In portrait the horizontal FOV is ~0.56× the vertical one, so a long object (the galaxy strip) must run along the screen's vertical axis.
 - Two objects side by side in depth (the column and the skyscraper) overlap unless the camera looks perpendicular to the line between them.
 - Drop a world-space tag when a HUD meter already shows the same number. They collided top-right.
+
+## Paper cutout comedy (`trex`)
+- Paper cutout suits the comedy format: hand-cut polygons (jittered vertices), Catmull-Rom blobs sampled into cut polygons, layer drop shadows, a grain overlay and a 12 fps stop-motion clock.
+- One rig, two looks: `makeRex(parent, bone)` builds the paper T. rex or an X-ray skeleton on the same joint tree. The same `poseRex` drives both, so the "computer model" board reuses the walk cycle, then cracks the shins.
+- Plant the feet automatically: compute each leg's vertical reach from its joint angles and lift the body so the lower foot touches the floor. That replaces IK for walk cycles.
+- Portrait chase framing: a long predator only fits if the gap is small (head ~250 px behind Tony) and the body runs off-screen left. Keep the ground ~1180 px down so both characters sit above the captions.
+- Green alligator icons over a green T. rex disappear. Put icon grids on a cream paper card.
+- Parallax: each layer group gets translate(-cX*f), with clouds 0.12, hills 0.35, far trees 0.65, world 1 and foreground tufts 1.25. Hide them all when a screen-space board is up.
