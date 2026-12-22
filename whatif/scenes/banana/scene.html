@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if you ate too many bananas?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  #stage { background: #f3d9a4; }
+  svg#paper { position: absolute; inset: 0; }
+  #grain { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .5; }
+  .pill > span { background: #f6efdc; color: #23201b; border: none; box-shadow: 5px 8px 12px rgba(0,0,0,.35); }
+  .pill .y { color: #d9452b; }
+  .card { background: #f6efdc; color: #23201b; border: none; box-shadow: 7px 10px 16px rgba(0,0,0,.38); }
+  .card .k { color: #8f7f5e; } .card .src { color: #6e654f; }
+  .src-wrap { top: 1480px; }
+  .src-wrap .card { width: 940px; padding: 22px 30px; position: relative; }
+  .src-wrap .src { font-size: 25px; margin-top: 6px; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; font-weight: 900; line-height: 1; }
+  .cut { display: inline-block; background: #f6efdc; color: #d9452b; padding: 6px 36px 14px; box-shadow: 8px 12px 0 rgba(0,0,0,.3); }
+  .cut small { display: block; font-size: .36em; color: #23201b; margin-top: 6px; }
+  #radio { top: 310px; font-size: 130px; } #radio .cut { background: #ffd23f; color: #23201b; }
+  #nothing { top: 310px; font-size: 96px; } #nothing .cut { color: #23201b; }
+  #flushed { top: 310px; font-size: 104px; }
+  #youMore { top: 300px; font-size: 100px; }
+  #follow { top: 310px; font-size: 90px; } #follow .cut { color: #23201b; }
+  #hud { position: absolute; left: 70px; right: 70px; top: 290px; opacity: 0; background: #f6efdc; box-shadow: 7px 10px 16px rgba(0,0,0,.38); padding: 16px 28px 20px; transform: rotate(-1deg); text-align: center; }
+  #hud .k { font-weight: 800; font-size: 28px; color: #8f7f5e; letter-spacing: 2px; }
+  #hud .n { font-weight: 900; font-size: 92px; color: #d9452b; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  #hud .s { font-weight: 800; font-size: 34px; color: #23201b; }
+  .lab { position: absolute; opacity: 0; font-weight: 900; font-size: 40px; padding: 8px 18px; background: #f6efdc; color: #23201b; box-shadow: 5px 8px 12px rgba(0,0,0,.38); white-space: nowrap; transform: translate(-50%, -50%) rotate(-3deg); }
+  .lab .r { color: #d9452b; } .lab .g { color: #2f8a3a; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="paper" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="sh" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+        <feDropShadow dx="7" dy="10" stdDeviation="6" flood-color="#000" flood-opacity="0.35"/>
+      </filter>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+    </defs>
+    <g id="root"></g>
+  </svg>
+  <canvas id="grain" width="540" height="960"></canvas>
+
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+  <div class="stamp" id="radio"><span class="cut" style="transform:rotate(-5deg)">RADIOACTIVE?!</span></div>
+  <div class="stamp" id="nothing"><span class="cut" style="transform:rotate(3deg)">BASICALLY NOTHING</span></div>
+  <div class="stamp" id="flushed"><span class="cut" style="transform:rotate(-3deg)">FLUSHED OUT<small>no build-up</small></span></div>
+  <div class="stamp" id="youMore"><span class="cut" style="transform:rotate(-4deg)">TONY &gt; BANANA<small>more potassium-40 in you</small></span></div>
+  <div class="stamp" id="follow"><span class="cut" style="transform:rotate(-3deg)">FOLLOW FOR MORE<br><span style="color:#d9452b">WHAT IFS</span></span></div>
+  <div id="hud"><div class="k" id="hudK">ONE BANANA</div><div class="n" id="hudN">0.1 µSv</div><div class="s" id="hudS"></div></div>
+
+  <div class="lab" id="labK">potassium <span class="r">K</span></div>
+  <div class="lab" id="labK40"><span class="g">K-40</span> · ~0.012% of it</div>
+  <div class="lab" id="labCT">chest CT ≈ <span class="r">7 mSv</span></div>
+  <div class="lab" id="labAll">all at once!</div>
+  <div class="lab" id="labMe">you: <span class="r">~140 g</span> potassium</div>
+  <div class="lab" id="labBan">banana: <span class="r">~0.4 g</span></div>
+
+  <div class="layer card-wrap src-wrap" id="srcDose"><div class="card"><div class="k">SOURCE</div><div class="src">“Banana equivalent dose” ≈ 0.1 µSv; chest CT ≈ 7 mSv (70,000 BED); acute lethal ≈ 3.5 Sv (35 million BED)</div></div></div>
+  <div class="layer card-wrap src-wrap" id="srcFlush"><div class="card"><div class="k">SOURCE</div><div class="src">McGill OSS; Univ. of Groningen: the body keeps potassium constant and excretes the excess, so bananas don't add up</div></div></div>
+
+  <div class="layer" id="captions"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

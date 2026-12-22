@@ -1,0 +1,17 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 },
+  "lead": 0.1,
+  "gap": 0.2,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if you ate *too many bananas?*", "pauseAfter": 0.25 },
+    { "id": "radio", "text": "Fun fact: bananas are *radioactive.*", "pauseAfter": 0.2 },
+    { "id": "why", "text": "They're packed with potassium, and a tiny bit of it is *potassium-forty.*" },
+    { "id": "dose", "text": "One banana gives you about *zero point one microsieverts.* Basically nothing." },
+    { "id": "ct", "text": "A chest CT scan? That's like eating *seventy thousand bananas.*" },
+    { "id": "lethal", "text": "For a deadly dose, you'd need around *thirty-five million bananas.*" },
+    { "id": "twist", "text": "But even that wouldn't work. Your body *flushes out* the extra potassium, so the radiation never builds up." },
+    { "id": "you", "text": "Oh, and Tony? *You're* more radioactive than the banana." },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}

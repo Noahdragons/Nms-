@@ -237,3 +237,9 @@ A running log, updated after every video. Read it before making the next one.
 - Additive sky features (the aurora) blow out to white under bloom. Keep their added colour under ~0.4.
 - A DOM tag anchored just right of a feature clips at the right edge when the camera is off-centre. Shorten the text, drop the font to 34 px, or centre the camera on the feature.
 - A "fact versus myth" ending (the "screams from hell" hoax) gives the video a second hook after the science.
+
+## Paper cutout comedy, round two (`banana`)
+- Reusing a rig across videos is cheap: Big Tony's helpers and `poseTony` were lifted from `trex` by line ranges. Cut the slice cleanly; a stray tail of the source file (its board setup) redeclared `boardBg` and the page timed out.
+- `poseTony` takes `y` and `lean`, so the same puppet can lie on a CT bed (lean 90) without a new rig.
+- A "how many bananas" ladder works best as three different pictures (one banana in hand, a pile by a CT scanner, a banana mountain dwarfing a tiny Tony) under one HUD counter, not as a single chart.
+- A Geiger counter sells radiation instantly: needle wobble plus "click!" text bursts and a dense run of 2.4 kHz 20 ms blips in the SFX.
