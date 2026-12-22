@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if you dug the deepest hole on Earth?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  .tag { position: absolute; opacity: 0; font-weight: 900; font-size: 40px; padding: 8px 18px; border-radius: 12px;
+         background: rgba(8,12,34,.86); border: 2px solid rgba(255,255,255,.2); white-space: nowrap; transform: translate(0, -50%); }
+  .tag .y { color: #ffd23f; } .tag .r { color: #ff6a4e; } .tag .b { color: #7cc4ff; } .tag .g { color: #7ee07a; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; font-weight: 900; line-height: 1; }
+  #deep { top: 330px; font-size: 150px; color: #fff; -webkit-text-stroke: 8px #1b1f3a; paint-order: stroke fill; }
+  #kola { top: 320px; font-size: 92px; color: #ffd23f; -webkit-text-stroke: 7px #1b1f3a; paint-order: stroke fill; line-height: 1.02; }
+  #kola small { display: block; font-size: 44px; color: #fff; margin-top: 10px; -webkit-text-stroke: 5px #1b1f3a; }
+  #hot { top: 320px; font-size: 170px; color: #ff6a3d; -webkit-text-stroke: 8px #fff; paint-order: stroke fill; }
+  #third { top: 320px; font-size: 140px; color: #ffd23f; -webkit-text-stroke: 8px #1b1f3a; paint-order: stroke fill; }
+  #third small { display: block; font-size: 48px; color: #fff; margin-top: 8px; -webkit-text-stroke: 5px #1b1f3a; }
+  #hoax { top: 330px; font-size: 190px; color: #ff4f5e; -webkit-text-stroke: 9px #fff; paint-order: stroke fill; }
+  #screams { top: 340px; font-size: 96px; color: #fff; -webkit-text-stroke: 7px #5a1020; paint-order: stroke fill; font-style: italic; }
+  #gauge { position: absolute; right: 36px; top: 280px; opacity: 0; text-align: right; background: rgba(8,12,34,.88); border: 2px solid rgba(255,255,255,.18);
+           border-radius: 22px; padding: 12px 28px; min-width: 330px; transform-origin: 100% 0; }
+  #gauge .k { font-weight: 800; font-size: 22px; color: #9aa3c7; letter-spacing: 2px; }
+  #gauge .n { font-weight: 900; font-size: 84px; line-height: 1; color: #ffd23f; font-variant-numeric: tabular-nums; }
+  #gauge .h { font-weight: 900; font-size: 50px; line-height: 1.1; color: #fff; font-variant-numeric: tabular-nums; }
+  .src-wrap { top: 1470px; }
+  .src-wrap .card { width: 960px; padding: 20px 30px; }
+  .src-wrap .src { font-size: 25px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="flash"></div>
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+  <div id="gauge"><div class="k" id="gK1">DEPTH</div><div class="n" id="gN">0 m</div><div class="k" id="gK2">YEAR</div><div class="h" id="gH">1970</div></div>
+  <div class="stamp" id="deep">HOW DEEP?</div>
+  <div class="stamp" id="kola">KOLA SUPERDEEP<br>BOREHOLE<small>Kola Peninsula, Russia · started 1970</small></div>
+  <div class="stamp" id="hot">180°C</div>
+  <div class="stamp" id="third">⅓<small>of the way through the crust</small></div>
+  <div class="stamp" id="screams">“screams from hell”</div>
+  <div class="stamp" id="hoax">HOAX</div>
+
+  <div class="tag" id="tagRig">the drilling rig</div>
+  <div class="tag" id="tagHole"><span class="y">12,262 m</span> deep</div>
+  <div class="tag" id="tagEv" style="font-size:34px">Everest <span class="b">8,849 m</span></div>
+  <div class="tag" id="tagTr" style="font-size:34px">Mariana Trench <span class="b">10,900 m</span></div>
+  <div class="tag" id="tagWide"><span class="y">23 cm</span> wide</div>
+  <div class="tag" id="tagCap">welded shut</div>
+  <div class="tag" id="tagFos">microfossils · <span class="g">~6 km</span></div>
+  <div class="tag" id="tagH2">mud + <span class="y">H₂</span> bubbles</div>
+  <div class="tag" id="tagCrust">crust <span class="y">~36 km</span></div>
+  <div class="tag" id="tagMantle"><span class="r">mantle</span></div>
+
+  <div class="layer card-wrap src-wrap" id="srcDepth"><div class="card"><div class="k">SOURCE</div><div class="src">Kola Superdeep Borehole SG-3: 12,262 m (1989), 23 cm wide, drilling began 1970 — Wikipedia / Atlas Obscura</div></div></div>
+  <div class="layer card-wrap src-wrap" id="srcFind"><div class="card"><div class="k">SOURCE</div><div class="src">Microscopic plankton fossils ~6 km down; mud "boiling with hydrogen"; ~180°C at the bottom (expected ~100°C)</div></div></div>
+  <div class="layer card-wrap src-wrap" id="srcHoax"><div class="card"><div class="k">SOURCE</div><div class="src">"Well to Hell": aired by Trinity Broadcasting Network in 1989; the recording was a hoax (Snopes, Skeptoid)</div></div></div>
+
+  <div class="layer" id="captions"></div>
+</div>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

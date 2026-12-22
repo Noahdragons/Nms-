@@ -229,3 +229,11 @@ A running log, updated after every video. Read it before making the next one.
 - The blob body is a closed path whose radius wobbles with two sine terms, redrawn each frame. Squash multiplies x and y in opposite directions, and a darker copy offset by (8, 10) gives the flat-motion depth without outlines.
 - Moving a character along a winding route: draw the tube as one SVG path, call `getPointAtLength` on a hidden copy, and flip the facing from the direction to a point 4 px ahead.
 - Don't put a DOM label on top of an SVG sign that already says the same thing (EXIT showed twice).
+
+## Blocky 3D cross-section (`hole`)
+- A voxel cut-away of the crust is one `InstancedMesh` of 1 km cubes (about 2,600 instances) coloured by depth band plus noise. It reads as blocky and renders fast.
+- Keep the two scales in separate scenes (metres for Dave and the rig, kilometres for the cross-section) and cut between them. Don't try to zoom from one to the other.
+- With strong hemisphere light and ACES, pastel rock goes grey. Drop the hemisphere to ~0.8 and push the band saturation to 0.3–0.4.
+- Additive sky features (the aurora) blow out to white under bloom. Keep their added colour under ~0.4.
+- A DOM tag anchored just right of a feature clips at the right edge when the camera is off-centre. Shorten the text, drop the font to 34 px, or centre the camera on the feature.
+- A "fact versus myth" ending (the "screams from hell" hoax) gives the video a second hook after the science.

@@ -1,0 +1,20 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 },
+  "lead": 0.1,
+  "gap": 0.2,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if you dug the *deepest hole* on Earth?", "pauseAfter": 0.25 },
+    { "id": "real", "text": "Scientists actually did. It's called the *Kola Superdeep Borehole.*" },
+    { "id": "depth", "text": "After nearly twenty years of drilling, it reached *twelve kilometers* down." },
+    { "id": "everest", "text": "That's deeper than *Mount Everest* is tall, and deeper than the *Mariana Trench.*" },
+    { "id": "narrow", "text": "But the hole is only *nine inches* wide. Today it's welded shut under a *rusty metal cap.*" },
+    { "id": "fossil", "text": "Six kilometers down, they found *tiny fossils* of ancient plankton..." },
+    { "id": "mud", "text": "and mud bubbling with *hydrogen.*" },
+    { "id": "hot", "text": "Then it got too hot. *One hundred eighty degrees Celsius.*", "pauseAfter": 0.15 },
+    { "id": "scale", "text": "And all that... barely made it *a third* of the way through the crust." },
+    { "id": "myth", "text": "Oh, and that story about recording *screams from hell?*", "pauseAfter": 0.15 },
+    { "id": "hoax", "text": "*Total hoax.*" },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}
