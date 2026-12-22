@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What if you got struck by lightning?</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  #stage { background: #120f2e; }
+  svg#art { position: absolute; inset: 0; }
+  #rain { position: absolute; inset: 0; pointer-events: none; }
+  #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(8,4,24,.55) 100%); }
+  .pill > span { background: #fff; color: #14102a; border: 5px solid #14102a; border-radius: 14px; box-shadow: 8px 9px 0 #14102a; font-style: italic; }
+  .pill .y { color: #e8434b; }
+  .ani { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; font-weight: 900; font-style: italic; color: #fff;
+         -webkit-text-stroke: 16px #14102a; paint-order: stroke fill; text-shadow: 12px 14px 0 #14102a; letter-spacing: -2px; line-height: 1; white-space: nowrap; }
+  .ani .y { color: #ffd84a; } .ani .r { color: #ff4d5e; } .ani .c { color: #8ff0ff; } .ani .g { color: #6dff9e; }
+  #zap { top: 450px; font-size: 170px; }
+  #x5 { top: 330px; font-size: 220px; }
+  #over { top: 330px; font-size: 140px; font-family: ui-monospace, monospace; font-style: normal; letter-spacing: 0; }
+  #nine { top: 320px; font-size: 130px; }
+  #nine small { display: block; font-size: 60px; margin-top: 8px; }
+  #flashLab { top: 330px; font-size: 130px; }
+  #cpr { top: 330px; font-size: 130px; }
+  #lich { top: 310px; font-size: 92px; }
+  #lich small { display: block; font-size: 46px; margin-top: 18px; -webkit-text-stroke: 10px #14102a; text-shadow: 6px 7px 0 #14102a; }
+  #zero { top: 360px; font-size: 150px; }
+  #indoors { top: 330px; font-size: 170px; }
+  #outroT { top: 330px; font-size: 110px; }
+  .hud { position: absolute; opacity: 0; background: #fff; color: #14102a; border: 6px solid #14102a; border-radius: 18px; box-shadow: 10px 11px 0 #14102a; padding: 14px 24px; font-weight: 900; text-align: center; }
+  .hud .k { font-size: 26px; letter-spacing: 3px; color: #6a5fa0; font-style: italic; }
+  .hud .n { font-size: 84px; line-height: 1; font-variant-numeric: tabular-nums; color: #e8434b; font-style: italic; }
+  #temp { right: 44px; top: 300px; width: 400px; transform: rotate(2deg); }
+  #temp .bar { height: 28px; border: 4px solid #14102a; border-radius: 14px; margin-top: 12px; position: relative; overflow: hidden; background: #eee; }
+  #temp .fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #ffd84a, #ff4d5e); }
+  #timer { left: 50%; top: 300px; width: 640px; margin-left: -320px; transform: rotate(-1.5deg); }
+  #timer .n { color: #14102a; }
+  .lab { position: absolute; opacity: 0; font-weight: 900; font-style: italic; font-size: 44px; padding: 8px 20px; background: #fff; color: #14102a; border: 5px solid #14102a; border-radius: 14px; box-shadow: 7px 8px 0 #14102a; white-space: nowrap; transform: translate(-50%, -50%); }
+  .lab .r { color: #e8434b; } .lab .g { color: #1a9a52; } .lab .c { color: #1f7ae0; }
+  .src-wrap { top: 1480px; }
+  .src-wrap .card { width: 940px; padding: 20px 30px; background: #fff; color: #14102a; border: 5px solid #14102a; border-radius: 18px; box-shadow: 9px 10px 0 #14102a; }
+  .src-wrap .k { color: #6a5fa0; }
+  .src-wrap .src { font-size: 25px; margin-top: 6px; color: #4a4470; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="art" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+      <filter id="glowS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="xray" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.75  0 0 0 0 1  0.25 0.4 0.15 0 0"/>
+      </filter>
+      <radialGradient id="irisG" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#7ff2e0"/><stop offset=".55" stop-color="#21a0a8"/><stop offset="1" stop-color="#0c4a5c"/></radialGradient>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e0b28"/><stop offset=".55" stop-color="#2c2160"/><stop offset="1" stop-color="#5a4892"/></linearGradient>
+      <radialGradient id="sunG" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#fff6c0"/><stop offset=".5" stop-color="#ffc23a"/><stop offset="1" stop-color="#ff7a1a"/></radialGradient>
+      <radialGradient id="warm" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe08a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb040" stop-opacity="0"/></radialGradient>
+      <pattern id="tone" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="7" cy="7" r="2.6" fill="#14102a" opacity=".35"/></pattern>
+      <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0 L0 0 0 60" fill="none" stroke="#3a7fd0" stroke-width="2" opacity=".35"/></pattern>
+    </defs>
+    <g id="root"></g>
+  </svg>
+  <canvas id="rain" width="1080" height="1920"></canvas>
+  <div id="vig"></div>
+
+  <div class="layer pill" id="pill"><span id="pillText"></span></div>
+  <div class="ani" id="zap"><span class="y">ZAAAP!!</span></div>
+  <div class="ani" id="x5"><span class="y">×5</span> <span style="font-size:110px">HOTTER</span></div>
+  <div class="ani" id="over"><span class="r">GAME OVER?</span></div>
+  <div class="ani" id="nine"><span class="g">9</span> / 10<small>SURVIVE</small></div>
+  <div class="ani" id="flashLab"><span class="c">FLASHOVER</span></div>
+  <div class="ani" id="cpr"><span class="r">CPR</span> SAVES<br>LIVES</div>
+  <div class="ani" id="lich"><span class="r">LICHTENBERG</span><br>FIGURE<small>usually fades within a day or two</small></div>
+  <div class="ani" id="zero"><span class="r">0%</span><br><span style="font-size:96px">PROTECTION</span></div>
+  <div class="ani" id="indoors">GO <span class="y">INDOORS!</span></div>
+  <div class="ani" id="outroT">MORE <span class="y">WHAT IFS</span><br>→ FOLLOW</div>
+
+  <div class="hud" id="temp"><div class="k">AIR TEMP</div><div class="n" id="tempN">0°F</div><div class="bar"><div class="fill" id="tempFill"></div></div></div>
+  <div class="hud" id="timer"><div class="k">ONE STRIKE LASTS</div><div class="n" id="timerN">0.000 01 s</div></div>
+
+  <div class="lab" id="labBolt">BOLT <span class="r">≈ 50,000°F</span></div>
+  <div class="lab" id="labSun">SUN'S SURFACE <span class="r">≈ 10,000°F</span></div>
+  <div class="lab" id="labSole">RUBBER SOLE</div>
+  <div class="lab" id="labMetal"><span class="g">✓</span> METAL SHELL</div>
+  <div class="lab" id="labTires"><span class="r">✗</span> TIRES</div>
+  <div class="lab" id="labThru">small part goes <span class="r">through</span></div>
+
+  <div class="layer card-wrap src-wrap" id="srcTemp"><div class="card"><div class="k">SOURCE</div><div class="src">National Weather Service: lightning can heat the air to ~50,000°F, about 5× the Sun's surface</div></div></div>
+  <div class="layer card-wrap src-wrap" id="srcSurv"><div class="card"><div class="k">SOURCE</div><div class="src">NWS / CDC: only ~10% of people struck are killed; many survivors have lasting injuries</div></div></div>
+  <div class="layer card-wrap src-wrap" id="srcFlash"><div class="card"><div class="k">SOURCE</div><div class="src">NWS “Struck by lightning”: part of the current travels over the skin (flashover); cardiac arrest is the main killer</div></div></div>
+  <div class="layer card-wrap src-wrap" id="srcFern"><div class="card"><div class="k">SOURCE</div><div class="src">Medical case reports (CMAJ): Lichtenberg figures appear after strikes and fade within hours to ~2 days</div></div></div>
+  <div class="layer card-wrap src-wrap" id="srcMyth"><div class="card"><div class="k">SOURCE</div><div class="src">NWS / NOAA lightning myths: rubber soles and tires give no protection; a hard-topped car's metal frame does</div></div></div>
+
+  <div class="layer" id="captions"></div>
+  <div id="flash"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

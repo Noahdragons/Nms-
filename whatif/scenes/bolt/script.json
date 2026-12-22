@@ -1,0 +1,20 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 },
+  "lead": 0.1,
+  "gap": 0.2,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if you got struck by *lightning?*", "pauseAfter": 0.35 },
+    { "id": "hot", "text": "In a split second, the air around you hits *fifty thousand degrees.*" },
+    { "id": "sun", "text": "That's *five times hotter* than the surface of the Sun." },
+    { "id": "over", "text": "Sounds like *game over,* right?", "pauseAfter": 0.2 },
+    { "id": "surv", "text": "But about *nine out of ten* people survive." },
+    { "id": "why", "text": "The strike lasts just *microseconds,* and part of the current *flashes over* your skin, instead of through you." },
+    { "id": "heart", "text": "The real danger is your *heart.* That's why *CPR* saves lives." },
+    { "id": "fern", "text": "Survivors can even get a red pattern like a *fern* on their skin, called a *Lichtenberg figure.*" },
+    { "id": "shoes", "text": "And rubber shoes? *Zero protection.*" },
+    { "id": "car", "text": "A car does protect you, but because of its *metal shell,* not the tires." },
+    { "id": "end", "text": "So when thunder roars... *go indoors!*" },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}

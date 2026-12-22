@@ -214,3 +214,12 @@ A running log, updated after every video. Read it before making the next one.
 - Portrait chase framing: a long predator only fits if the gap is small (head ~250 px behind Tony) and the body runs off-screen left. Keep the ground ~1180 px down so both characters sit above the captions.
 - Green alligator icons over a green T. rex disappear. Put icon grids on a cream paper card.
 - Parallax: each layer group gets translate(-cX*f), with clouds 0.12, hills 0.35, far trees 0.65, world 1 and foreground tufts 1.25. Hide them all when a screen-space board is up.
+
+## 2D anime (`bolt`)
+- Anime in flat SVG beats the earlier 3D toon shader for character work: flat base colour plus a hard shadow shape on one side, a thick ink outline (redraw the outline after the shadow so the edge stays crisp), huge eyes with two white highlights, and blush.
+- One head builder serves every shot: expressions are pre-built groups (normal, wide, closed, happy, dizzy, star eyes; smile, o, scream, grin, cough) toggled by `display`, plus a "zapped" spiky hair set. A chibi pose is just body ×0.62 and head ×1.6.
+- Impact frames are free: for 2–3 frames set the SVG's CSS filter to `grayscale(1) contrast(3) invert(1)`. Add radial speed lines (thin triangles regenerated with a per-frame seed) and a camera shake.
+- Bolts: midpoint displacement (6 levels, displacement ×0.55 per level) plus a few branches, drawn three times (blurred cyan glow, light-blue mid, white core). Reseed every 1/24 s so they flicker.
+- "Current flows over the skin" reads instantly as a glowing outline path with a scrolling `stroke-dashoffset` over an X-ray tinted copy of the hero (an `feColorMatrix` filter on the same rig).
+- A Lichtenberg figure is a recursive branching tree. Order the segments by distance from the root and reveal them with `stroke-dashoffset` to make it grow.
+- Big stamp text over the top of the frame hides whatever sits there (the umbrella the bolt hits). Check what's under each stamp in the stills.
