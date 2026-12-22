@@ -34,6 +34,7 @@ Eight videos, five art styles. Everything else stays the same in every video, so
 | 22 | What if you folded paper 42 times? | **Silly blocky 3D** (comedy + escalating scale) | 41.8 s | `out/fold/fold.mp4` |
 | 23 | What if a T. rex chased you? | **Paper cutout + comedy format** (Big Tony) | 37.6 s | `out/trex/trex.mp4` |
 | 24 | What if you got struck by lightning? | **2D anime** (SVG cel shading, impact frames) | 37.6 s | `out/bolt/bolt.mp4` |
+| 25 | What if you swallowed your gum? | **Flat motion fact** (gum blob hero) | 38.8 s | `out/gum/gum.mp4` |
 
 ## How to post them so the comparison is fair
 1. **One a day, at the same time.** Pick the hour your audience is most active and keep it.

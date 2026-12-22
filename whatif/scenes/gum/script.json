@@ -1,0 +1,19 @@
+{
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.1 },
+  "lead": 0.1,
+  "gap": 0.2,
+  "tail": 1.4,
+  "lines": [
+    { "id": "hook", "text": "What if you swallowed your *gum?*", "pauseAfter": 0.3 },
+    { "id": "myth", "text": "You've heard it sits in your stomach for *seven years.*" },
+    { "id": "nope", "text": "*Total myth.*", "pauseAfter": 0.15 },
+    { "id": "base", "text": "Your body strips off the sugar and flavor, but the rubbery gum base? Your gut *can't digest it.*" },
+    { "id": "fine", "text": "And that's fine. Stuff like *corn* and *seeds* doesn't fully digest either." },
+    { "id": "ride", "text": "So the gum just rides along, through about *twenty feet* of small intestine..." },
+    { "id": "out", "text": "and leaves with everything else, often in about *forty hours.*" },
+    { "id": "risk", "text": "The real danger? Swallowing *tons* of it. Doctors have found kids with giant gum *blockages.*" },
+    { "id": "bonus", "text": "Bonus: scientists found chewed birch tar *fifty-seven hundred years* old, and read the chewer's *entire DNA* from it." },
+    { "id": "end", "text": "So relax. Your gum is just *passing through.*" },
+    { "id": "outro", "text": "Follow for more *what ifs!*" }
+  ]
+}

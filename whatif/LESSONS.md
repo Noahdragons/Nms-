@@ -223,3 +223,9 @@ A running log, updated after every video. Read it before making the next one.
 - "Current flows over the skin" reads instantly as a glowing outline path with a scrolling `stroke-dashoffset` over an X-ray tinted copy of the hero (an `feColorMatrix` filter on the same rig).
 - A Lichtenberg figure is a recursive branching tree. Order the segments by distance from the root and reveal them with `stroke-dashoffset` to make it grow.
 - Big stamp text over the top of the frame hides whatever sits there (the umbrella the bolt hits). Check what's under each stamp in the stills.
+
+## Flat motion fact journey (`gum`)
+- Make the object the hero: a pink gum blob with eyes, arms and props (beard, shades) carries a whole "journey through the body" video and keeps a gross topic cute.
+- The blob body is a closed path whose radius wobbles with two sine terms, redrawn each frame. Squash multiplies x and y in opposite directions, and a darker copy offset by (8, 10) gives the flat-motion depth without outlines.
+- Moving a character along a winding route: draw the tube as one SVG path, call `getPointAtLength` on a hidden copy, and flip the facing from the direction to a point 4 px ahead.
+- Don't put a DOM label on top of an SVG sign that already says the same thing (EXIT showed twice).
