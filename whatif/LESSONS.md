@@ -243,3 +243,11 @@ A running log, updated after every video. Read it before making the next one.
 - `poseTony` takes `y` and `lean`, so the same puppet can lie on a CT bed (lean 90) without a new rig.
 - A "how many bananas" ladder works best as three different pictures (one banana in hand, a pile by a CT scanner, a banana mountain dwarfing a tiny Tony) under one HUD counter, not as a single chart.
 - A Geiger counter sells radiation instantly: needle wobble plus "click!" text bursts and a dense run of 2.4 kHz 20 ms blips in the SFX.
+
+## Long-form folk-horror story (`mask`)
+- Format studied from reference uploads: a creepy "rule" on the monster in the first 8 s, then a first-person "when I was a kid, at grandma's…" story, an old-paper "legend" section, a real encounter, and a twist sting. Slow pushes and fades instead of hard cuts.
+- `render.cjs` gained a `dread` music style: detuned minor drone, sparse out-of-tune music box, faint wind, with echo.
+- Flipped rigs: a rotation inside a `scale(-1 1)` group runs the other way, so the woman's forward bend is positive when she faces left.
+- A tint rect with `mix-blend-mode:multiply` over the scene turns one street into dusk or night; lamp light drawn after the tint stays bright.
+- Lamp-flicker teleport: move the monster only while the lights are out (blackout rect at 0.55 + lamp glows hidden), with a thump when they come back on.
+- Scroll panels: keep camera cy at 960 so the paper (y 250-1230) clears the captions; clip close-ups to the paper with a clipPath.

@@ -198,6 +198,18 @@ function musicSrc(m, D) {
     const clap = `0.22*(2*random(0)-1)*exp(-mod(t+${B},2*${B})*22)`;
     return { src: `aevalsrc='0.5*(${bass}+${pad}+${kick}+${clap})':s=44100:d=${D}`, chain: `lowpass=f=3200,afade=t=in:d=0.3,afade=t=out:st=${D - 1.2}:d=1.2,volume=${m.gain ?? 1}` };
   }
+  if (m.style === 'dread') {
+    // Horror bed: detuned minor drone with slow beating, a sparse out-of-tune music box, and a faint wind hiss.
+    const S = (m.step ?? 0.9).toFixed(3);
+    const notes = m.notes ?? [587.33, 698.46, 880, 698.46, 659.25, 587.33, 554.37, 0, 587.33, 698.46, 932.33, 880, 698.46, 659.25, 0, 0];
+    const n = `mod(floor(t/${S}),${notes.length})`;
+    const F = notes.reduceRight((acc, f, i) => (i === notes.length - 1 ? `${f}` : `if(eq(${n},${i}),${f},${acc})`), '');
+    const ph = `mod(t,${S})`;
+    const box = `0.09*(sin(2*PI*(${F})*1.003*t)+0.35*sin(2*PI*(${F})*3.01*t))*exp(-${ph}*4.5)*gt(${F},1)`;
+    const drone = `0.06*(sin(2*PI*73.42*t)+sin(2*PI*73.9*t)+0.7*sin(2*PI*110.3*t)+0.5*sin(2*PI*174.6*t+1))*(0.7+0.3*sin(2*PI*0.07*t))`;
+    const wind = `0.025*(2*random(0)-1)*(0.5+0.5*sin(2*PI*0.11*t))`;
+    return { src: `aevalsrc='${box}+${drone}+${wind}':s=44100:d=${D}`, chain: `lowpass=f=2600,aecho=0.8:0.6:420:0.35,afade=t=in:d=2,afade=t=out:st=${D - 2.5}:d=2.5,volume=${m.gain ?? 1}` };
+  }
   const chord = m.chord ?? [110, 164.81, 220, 261.63];
   const sum = chord.map((f, k) => `${(1 / (k + 1)).toFixed(2)}*sin(2*PI*${f}*t+${k})`).join('+');
   return { src: `aevalsrc='0.045*(${sum})*(0.65+0.35*sin(2*PI*0.08*t))':s=44100:d=${D}`, chain: `lowpass=f=1400,afade=t=in:d=1.5,afade=t=out:st=${D - 1.5}:d=1.5,volume=${m.gain ?? 1}` };

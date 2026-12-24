@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>The Slit-Mouthed Woman</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  #stage { background: #0b1030; }
+  svg#art { position: absolute; inset: 0; }
+  #vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 60% at 50% 42%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+  #captions { font-size: 84px; text-shadow: 0 5px 0 rgba(0,0,0,.55), 0 0 18px rgba(0,0,0,.5); }
+  #captions .now, #captions .hl { color: #ff9a3c; }
+  #title { position: absolute; left: 0; right: 0; top: 300px; text-align: center; opacity: 0; }
+  #title .a { display: inline-block; font-weight: 900; font-size: 96px; letter-spacing: 3px; color: #f4ead2; background: #7a1a1a; padding: 10px 34px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  #title .b { display: block; margin-top: 14px; font-weight: 800; font-size: 40px; color: #f4ead2; letter-spacing: 6px; text-shadow: 0 3px 10px rgba(0,0,0,.8); }
+  .src-wrap { top: 1480px; }
+  .src-wrap .card { width: 940px; padding: 20px 28px; background: rgba(20,16,14,.82); color: #efe2c4; border: 2px solid rgba(239,226,196,.35); box-shadow: none; }
+  .src-wrap .k { color: #ff9a3c; font-size: 22px; letter-spacing: 3px; }
+  .src-wrap .src { font-size: 25px; margin-top: 6px; color: #efe2c4; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="art" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="skyStreet" x1="0" y1="0" x2="0" y2="1"><stop id="ss0" offset="0" stop-color="#0b1030"/><stop id="ss1" offset="1" stop-color="#2a3a6e"/></linearGradient>
+      <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ec3ea"/><stop offset="1" stop-color="#d9f1ff"/></linearGradient>
+      <linearGradient id="skySchool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a63"/><stop offset=".55" stop-color="#c8607a"/><stop offset="1" stop-color="#f6a65a"/></linearGradient>
+      <radialGradient id="lampGlow"><stop offset="0" stop-color="#ffe6a8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="coneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2a0" stop-opacity=".08"/></linearGradient>
+      <radialGradient id="warm"><stop offset="0" stop-color="#ffd89a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></radialGradient>
+      <radialGradient id="paperG" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#efdcb2"/><stop offset=".75" stop-color="#e0c792"/><stop offset="1" stop-color="#b8955e"/></radialGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+      <filter id="eyeGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
+    </defs>
+    <g id="root"></g>
+  </svg>
+  <div id="vig"></div>
+  <div id="title"><span class="a">KUCHISAKE-ONNA</span><span class="b">THE SLIT-MOUTHED WOMAN</span></div>
+  <div class="layer card-wrap src-wrap" id="src"><div class="card"><div class="k">REAL HISTORY</div><div class="src">The rumor began in Gifu in late 1978 and swept Japan in 1979; schools sent kids home in groups and teachers patrolled. (nippon.com; Wikipedia)</div></div></div>
+  <div class="layer" id="captions"></div>
+  <div id="fade"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

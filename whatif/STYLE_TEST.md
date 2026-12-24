@@ -37,6 +37,7 @@ Eight videos, five art styles. Everything else stays the same in every video, so
 | 25 | What if you swallowed your gum? | **Flat motion fact** (gum blob hero) | 38.8 s | `out/gum/gum.mp4` |
 | 26 | What if you dug the deepest hole on Earth? | **Blocky 3D** (voxel cross-section) | 37.4 s | `out/hole/hole.mp4` |
 | 27 | What if you ate too many bananas? | **Paper cutout + comedy** (Big Tony) | 31.8 s | `out/banana/banana.mp4` |
+| 28 | The Slit-Mouthed Woman (folk-horror story) | **Flat 2D vector story, ~1:50** (new long format) | 108.9 s | `out/mask/mask.mp4` |
 
 ## How to post them so the comparison is fair
 1. **One a day, at the same time.** Pick the hour your audience is most active and keep it.
