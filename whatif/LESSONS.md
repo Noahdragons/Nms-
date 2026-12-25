@@ -251,3 +251,9 @@ A running log, updated after every video. Read it before making the next one.
 - A tint rect with `mix-blend-mode:multiply` over the scene turns one street into dusk or night; lamp light drawn after the tint stays bright.
 - Lamp-flicker teleport: move the monster only while the lights are out (blackout rect at 0.55 + lamp glows hidden), with a thump when they come back on.
 - Scroll panels: keep camera cy at 960 so the paper (y 250-1230) clears the captions; clip close-ups to the paper with a clipPath.
+
+## Folk-horror #2 (`kelpie`)
+- Hana is now a recurring narrator; her rig and the grandparent rig are lifted from `mask` by string slicing (helpers, makeGirl, drawCandy).
+- Animal rig: a horse with near/far legs (far legs darker and drawn first), a neck group pivoting at the shoulder, and a head group nested in the neck. Lowering the head rotates the neck, so check where the muzzle lands against the other character in stills; it took three passes.
+- Water: a reflection via `<use href>` with `scale(1 -1)` about the waterline, then a semi-opaque water rect over the lower legs. The water rect must span the whole width, or its edge reads as a stone block.
+- Fog: big ellipses with a 40 px Gaussian blur, drifting at two speeds in front of and behind the actors.
