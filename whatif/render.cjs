@@ -265,7 +265,8 @@ function serve() {
   await page.goto(`http://127.0.0.1:${server.address().port}/scenes/${scene}/scene.html${q}`);
   try { await page.waitForFunction(() => window.sceneReady === true, null, { timeout: 60000 }); }
   catch (e) { console.error(errors.join('\n')); throw e; }
-  const { D, sfx, music } = await page.evaluate(() => ({ D: window.DURATION, sfx: window.SFX || [], music: window.MUSIC || null }));
+  const { D, sfx, music, score, amb, audio } = await page.evaluate(() => ({ D: window.DURATION, sfx: window.SFX || [], music: window.MUSIC || null, score: window.SCORE || null, amb: window.AMB || [], audio: window.AUDIO || {} }));
+  const v2 = !!(score || amb.length || audio.v2);
   const stage = await page.$('#stage');
 
   if (stills) {
@@ -276,8 +277,9 @@ function serve() {
     console.log(`wrote ${stills.length} stills to ${outDir}`);
   } else {
     const dir = path.join(outDir, 'frames');
-    fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir);
-    const n = Math.round(D * FPS);
+    const audioOnly = process.argv.includes('--audio') && fs.existsSync(dir);
+    if (!audioOnly) { fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir); }
+    const n = audioOnly ? 0 : Math.round(D * FPS);
     const start = Date.now();
     for (let i = 0; i < n; i++) {
       await page.evaluate((t) => window.renderAt(t), i / FPS);
@@ -285,7 +287,12 @@ function serve() {
       if (i % 60 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - start) / 1000).toFixed(0)}s`);
     }
     const mp4 = path.join(outDir, `${scene}.mp4`);
-    mixAndEncode({ framesDir: dir, outFile: mp4, D, voice: narration?.voice, sfx, music });
+    if (v2) {
+      fs.writeFileSync(path.join(outDir, 'cues.json'), JSON.stringify({ D, sfx, score, amb, ...audio }));
+      execFileSync('python3', [path.join(ROOT, 'tools', 'audio.py'), outDir], { stdio: 'inherit' });
+      execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(FPS), '-i', path.join(dir, 'f%04d.jpg'), '-i', path.join(outDir, 'mix.wav'),
+        '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', '-c:a', 'aac', '-b:a', '256k', '-t', String(D), '-movflags', '+faststart', mp4], { stdio: 'inherit' });
+    } else mixAndEncode({ framesDir: dir, outFile: mp4, D, voice: narration?.voice, sfx, music });
     console.log('wrote', mp4, `in ${((Date.now() - start) / 1000).toFixed(0)}s`);
   }
   if (errors.length) console.error('page errors:\n' + errors.join('\n'));

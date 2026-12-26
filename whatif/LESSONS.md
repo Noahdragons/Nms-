@@ -257,3 +257,29 @@ A running log, updated after every video. Read it before making the next one.
 - Animal rig: a horse with near/far legs (far legs darker and drawn first), a neck group pivoting at the shoulder, and a head group nested in the neck. Lowering the head rotates the neck, so check where the muzzle lands against the other character in stills; it took three passes.
 - Water: a reflection via `<use href>` with `scale(1 -1)` about the waterline, then a semi-opaque water rect over the lower legs. The water rect must span the whole width, or its edge reads as a stone block.
 - Fog: big ellipses with a 40 px Gaussian blur, drifting at two speeds in front of and behind the actors.
+
+## Quality pass v2 (`yaga`, kelpie remaster)
+Self-review against the reference channel, everything was about 6/10:
+- Audio: aevalsrc sine drones and noise bursts sounded synthetic; no ambience; the voice was dry; no reverb.
+- Look: flat fills, no lighting or depth, a white void ground, static characters.
+
+Fixes, all reusable:
+- **Audio engine v2** (`tools/audio.py`, used automatically when a scene sets `window.SCORE` or `window.AMB`):
+  - `SCORE = {bpm, key, cues:[{t, mood}]}` is composed to MIDI and rendered with FluidSynth through the FluidR3 GM soundfont. Moods: home, calm, warm, legend, dread, tension, sting, silence, upbeat.
+  - `AMB = [{t, end, kind}]` beds: wind, water, night, fire, room, rain.
+  - SFX are synthesized foley: impact, whoosh, riser, rumble, buzz, bell, drip, splash, step (dirt/gravel/wood), heartbeat, creak, tick, blip. Old type names still map.
+  - Voice: EQ, compression and de-ess. Music and ambience duck under the voice. Synthetic convolution reverb.
+  - Highpass on the music and SFX buses (phones can't play sub-bass, and it eats loudness). Target stems: voice −18, music −29, sfx −26, amb −40 dB RMS. Final loudness −14 LUFS.
+  - `node render.cjs <scene> --audio` remixes with the existing frames in about 1 minute.
+  - Needs `apt-get install fluidsynth fluid-soundfont-gm` and `pip install numpy scipy soundfile pretty_midi`.
+- **lib/look.js**:
+  - `setupLook` adds bloom, glow, depth-of-field blurs, soft shadows, a soft-light colour grade, a vignette, and moving film grain (call `grainFrame(t)`).
+  - `camera(layers)` is a parallax camera with handheld drift and shake.
+  - `particles` for snow, embers and dust. `blinking` and `breath` drive character life. `grad()` creates gradients.
+- **lib/rigs.js**:
+  - `makeHana` (hoodie or winter outfit): gradient shading, blinks, breathing, hair lag, a contact shadow, and cold-breath puffs.
+  - Also `makeElder` (babushka) and `makeDog`.
+- **Scene craft:**
+  - Night snow must be blue-grey, not white; white snow kills contrast under the captions.
+  - Never put a hard-edged dark rect behind props; use a blurred ellipse.
+  - Captions now use `-webkit-text-stroke` with `paint-order: stroke fill`, like the references.

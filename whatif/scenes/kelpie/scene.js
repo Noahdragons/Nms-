@@ -563,8 +563,8 @@ window.renderAt = (t) => {
 };
 
 window.DURATION = DURATION;
-const steps = (a, b, rate, g = 0.16) => Array.from({ length: Math.max(0, Math.floor((b - a) * rate)) }, (_, i) => ({ t: a + i / rate, type: 'scrape', dur: 0.06, gain: g }));
-const drips = (a, b, rate, g = 0.12) => Array.from({ length: Math.max(0, Math.floor((b - a) * rate)) }, (_, i) => ({ t: a + (i + hash(i, 7) * 0.7) / rate, type: 'chime', f: 1800 + hash(i, 8) * 900, gain: g }));
+const steps = (a, b, rate, g = 0.16, kind = 'gravel') => Array.from({ length: Math.max(0, Math.floor((b - a) * rate)) }, (_, i) => ({ t: a + i / rate, type: 'step', kind, gain: g * 4, pan: (i % 2 ? 0.15 : -0.15) }));
+const drips = (a, b, rate, g = 0.12) => Array.from({ length: Math.max(0, Math.floor((b - a) * rate)) }, (_, i) => ({ t: a + (i + hash(i, 7) * 0.7) / rate, type: 'drip', f: 700 + hash(i, 8) * 600, gain: g * 3 }));
 window.SFX = [
   ...drips(0.3, T.closeUp, 2.2), { t: T.drip, type: 'swell', dur: 1.0, gain: 0.35 },
   { t: T.closeUp + 0.05, type: 'thump', f: 45, gain: 1.0 }, { t: T.closeUp + 0.05, type: 'rumble', dur: 2.2, gain: 0.5 },
@@ -575,19 +575,33 @@ window.SFX = [
   { t: T.ran + 1.0, type: 'whoosh', dur: 0.9, gain: 0.6 }, { t: T.ran + 1.0, type: 'rumble', dur: 1.8, gain: 0.5 },
   { t: T.bridleW, type: 'chime', f: 660, gain: 0.3 },
   ...steps(T.E + 0.1, T.F, 4, 0.13),
-  { t: T.splash, type: 'whoosh', dur: 0.6, gain: 0.6 }, { t: T.splash + 0.05, type: 'scrape', dur: 0.4, gain: 0.4 },
+  { t: T.splash, type: 'splash', gain: 0.9, pan: 0.5 },
   { t: T.F + 0.2, type: 'swell', dur: 1.2, gain: 0.4 },
   ...drips(T.F, T.s7, 2.5), ...drips(T.s4, T.s5, 4, 0.16),
   ...Array.from({ length: 8 }, (_, i) => ({ t: T.s6 + i * 0.4, type: 'thump', f: 60, gain: 0.3 + i * 0.04 })),
   { t: T.smiled - 0.1, type: 'thump', f: 40, gain: 1.2 }, { t: T.smiled - 0.1, type: 'rumble', dur: 2.0, gain: 0.6 },
   { t: T.G, type: 'whoosh', dur: 0.4, gain: 0.4 },
-  { t: T.gone - 0.15, type: 'whoosh', dur: 0.8, gain: 0.5 }, { t: T.gone, type: 'scrape', dur: 0.5, gain: 0.35 },
-  { t: T.chest + 0.3, type: 'thump', f: 110, gain: 0.5 }, ...drips(T.t2, T.I, 2.5, 0.14),
+  { t: T.gone - 0.15, type: 'splash', gain: 0.7, pan: 0.4 },
+  { t: T.chest, type: 'creak', dur: 1.2, gain: 0.8 }, { t: T.chest + 0.3, type: 'thump', f: 110, gain: 0.4 }, ...drips(T.t2, T.I, 2.5, 0.14),
   { t: T.wet, type: 'swell', dur: 0.7, gain: 0.4 },
   { t: T.t4 + 0.3, type: 'thump', f: 42, gain: 1.1 }, { t: T.t4 + 0.3, type: 'rumble', dur: 1.8, gain: 0.5 },
   ...drips(T.I, T.pockets + 0.4, 2.2),
   { t: T.pockets + 0.4, type: 'thump', f: 40, gain: 1.2 }, { t: T.pockets + 0.4, type: 'rumble', dur: 2.0, gain: 0.6 },
 ];
-window.MUSIC = { style: 'dread', step: 0.9, gain: 0.85, notes: [440, 523.25, 587.33, 659.25, 587.33, 523.25, 440, 0, 392, 440, 523.25, 440, 392, 329.63, 0, 0] };
+window.SCORE = { bpm: 66, key: 'Am', cues: [
+  { t: 0, mood: 'dread' }, { t: T.closeUp, mood: 'sting', vel: 0.8 }, { t: T.closeUp + 0.1, mood: 'dread' },
+  { t: T.B, mood: 'home' }, { t: T.C, mood: 'calm', offset: 2 }, { t: T.kelpieW, mood: 'sting', vel: 0.7 }, { t: T.kelpieW + 0.1, mood: 'silence' },
+  { t: T.D, mood: 'legend' }, { t: T.l5, mood: 'tension' }, { t: T.e1, mood: 'legend', offset: 1 },
+  { t: T.E, mood: 'dread' }, { t: T.s5, mood: 'tension' }, { t: T.smiled - 0.1, mood: 'sting' }, { t: T.smiled, mood: 'silence' },
+  { t: T.G, mood: 'dread' }, { t: T.H, mood: 'dread', offset: 2 }, { t: T.t4 + 0.3, mood: 'sting', vel: 0.8 }, { t: T.t4 + 0.4, mood: 'silence' },
+  { t: T.I, mood: 'dread' }, { t: T.pockets + 0.4, mood: 'sting' }, { t: T.pockets + 0.5, mood: 'silence' } ] };
+window.AMB = [
+  { t: 0, end: T.B, kind: 'water', gain: 1 }, { t: 0, end: T.B, kind: 'night', gain: 0.6 },
+  { t: T.B, end: T.C, kind: 'wind', gain: 0.5 }, { t: T.C, end: T.D, kind: 'fire', gain: 0.8 },
+  { t: T.D, end: T.E, kind: 'room', gain: 0.6 },
+  { t: T.E, end: T.H, kind: 'water', gain: 1 }, { t: T.E, end: T.H, kind: 'wind', gain: 0.6 },
+  { t: T.H, end: T.I, kind: 'room', gain: 0.8 }, { t: T.H, end: T.I, kind: 'wind', gain: 0.3 },
+  { t: T.I, end: DURATION, kind: 'water', gain: 1 }, { t: T.I, end: DURATION, kind: 'night', gain: 0.6 },
+];
 window.renderAt(0);
 window.sceneReady = true;

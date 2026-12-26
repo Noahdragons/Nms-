@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Baba Yaga</title>
+<link rel="stylesheet" href="/lib/overlay.css">
+<style>
+  #stage { background: #070b1e; }
+  svg#art { position: absolute; inset: 0; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+  #captions { font-size: 82px; letter-spacing: .5px; text-shadow: none; -webkit-text-stroke: 14px #000; paint-order: stroke fill; filter: drop-shadow(0 6px 0 rgba(0,0,0,.6)); }
+  #captions .now, #captions .hl { color: #ffc24a; }
+  #title { position: absolute; left: 0; right: 0; top: 300px; text-align: center; opacity: 0; }
+  #title .a { display: inline-block; font-weight: 900; font-size: 112px; letter-spacing: 4px; color: #f4ead2; background: #8a2420; padding: 10px 38px 18px; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+  #title .b { display: block; margin-top: 14px; font-weight: 800; font-size: 40px; color: #f4ead2; letter-spacing: 6px; text-shadow: 0 3px 10px rgba(0,0,0,.9); }
+  .src-wrap { top: 1480px; }
+  .src-wrap .card { width: 940px; padding: 20px 28px; background: rgba(20,14,10,.84); color: #efe2c4; border: 2px solid rgba(239,226,196,.35); box-shadow: none; }
+  .src-wrap .k { color: #ffc24a; font-size: 22px; letter-spacing: 3px; }
+  .src-wrap .src { font-size: 25px; margin-top: 6px; color: #efe2c4; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="art" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><defs></defs><g id="root"></g></svg>
+  <div id="title"><span class="a">BABA YAGA</span><span class="b">WITCH OF SLAVIC FOLKLORE</span></div>
+  <div class="layer card-wrap src-wrap" id="src"><div class="card"><div class="k">REAL FOLKLORE</div><div class="src">In the tale "Vasilisa the Beautiful", Baba Yaga's hut stands on chicken legs behind a fence of bones whose skulls glow at night; she flies in a mortar with a pestle and a broom. (Wikipedia; History.com)</div></div></div>
+  <div class="layer" id="captions"></div>
+  <div id="fade"></div>
+</div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

@@ -39,6 +39,7 @@ Eight videos, five art styles. Everything else stays the same in every video, so
 | 27 | What if you ate too many bananas? | **Paper cutout + comedy** (Big Tony) | 31.8 s | `out/banana/banana.mp4` |
 | 28 | The Slit-Mouthed Woman (folk-horror story) | **Flat 2D vector story, ~1:50** (new long format) | 108.9 s | `out/mask/mask.mp4` |
 | 29 | The Kelpie (folk-horror story) | **Flat 2D vector story, ~1:37** (long format #2, recurring narrator Hana) | 96.6 s | `out/kelpie/kelpie.mp4` |
+| 30 | Baba Yaga (folk-horror story) | **Story v2: lib/look + lib/rigs, audio engine v2** (score, foley, ambience) | 105.3 s | `out/yaga/yaga.mp4` |
 
 ## How to post them so the comparison is fair
 1. **One a day, at the same time.** Pick the hour your audience is most active and keep it.
